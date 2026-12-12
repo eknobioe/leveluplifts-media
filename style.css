@@ -1,0 +1,17 @@
+:root{--navy:#1c2b56;--ink:#181b24;--cream:#f4f1e8;--paper:#f9f8f4;--yellow:#f2c94c;--red:#d2453a;--green:#2f9e5b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 20px 48px}
+h1,h2,.brand{font-family:"Roboto Slab",Georgia,serif;color:var(--navy);line-height:1.2}
+h1{font-size:2rem;margin:.3em 0}h2{font-size:1.35rem;margin:1.6em 0 .4em}
+a{color:var(--navy)}
+.top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.top .brand{color:#fff;font-weight:900;font-size:1.3rem;text-decoration:none}.top .tag{opacity:.85;font-size:.9rem}
+.kicker{display:inline-block;background:var(--navy);color:#fff;font:700 .8rem "Roboto Slab",serif;padding:3px 10px;border-radius:6px;letter-spacing:.04em}
+.date{color:#555;font-size:.9rem;margin-left:8px}
+video{width:100%;max-width:360px;display:block;margin:18px auto;border-radius:14px;background:#000}
+.source{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;border-radius:8px;font-size:.95rem}
+.cta{background:var(--yellow);padding:16px 18px;border-radius:12px;margin:28px 0;font-weight:600}
+.cta a{font-weight:800}
+.cards{list-style:none;padding:0}.cards li{background:var(--paper);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.cards a{font:700 1.15rem "Roboto Slab",serif;text-decoration:none}.cards p{margin:.3em 0 0;color:#333}
+footer{max-width:720px;margin:0 auto;padding:20px;color:#555;font-size:.85rem;border-top:1px solid #ddd}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eknobioe.github.io/leveluplifts-media/sitemap.xml
