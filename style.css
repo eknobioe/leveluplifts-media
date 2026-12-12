@@ -12,6 +12,7 @@ video{width:100%;max-width:360px;display:block;margin:18px auto;border-radius:14
 .source{background:var(--paper);border-left:6px solid var(--red);padding:12px 16px;border-radius:8px;font-size:.95rem}
 .cta{background:var(--yellow);padding:16px 18px;border-radius:12px;margin:28px 0;font-weight:600}
 .cta a{font-weight:800}
+.more{padding-left:1.2em}.more li{margin:.3em 0}
 .book{background:var(--paper);padding:12px 16px;border-radius:8px}
 .cards{list-style:none;padding:0}.cards li{background:var(--paper);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .cards a{font:700 1.15rem "Roboto Slab",serif;text-decoration:none}.cards p{margin:.3em 0 0;color:#333}
