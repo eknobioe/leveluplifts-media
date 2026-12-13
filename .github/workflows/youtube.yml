@@ -1,0 +1,45 @@
+# YouTubeに直接上げる・数字を読む（無料の GitHub Actions）。中身は .github/scripts/yt_upload.py
+name: YouTube
+
+on:
+  push:
+    branches: [main]
+    paths: ["youtube-queue/*.json"]   # Claude が予約の中身を足したら、上げる
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "upload（上げる） / check（鍵の確認） / test（試しに上げて消す） / stats（数字）"
+        default: upload
+  schedule:
+    - cron: "17 22 * * *"             # 毎朝 7:17（日本時間）に数字を読む
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 実行
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'stats' || github.event.inputs.mode || 'upload' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 .github/scripts/yt_upload.py "$MODE"
+      - name: 記録を保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in youtube-queue/done youtube-stats.json; do if [ -e "$f" ]; then git add "$f"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -m "YouTubeの記録を更新（上げた動画・数字）"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
