@@ -10,7 +10,7 @@ Bufferを使わないため（2026-12-13 かいとさん「YouTubeの投稿をCl
 
 youtube-queue/<名前>.json の中身（Claude の tools/yt_queue.py が書く）:
   {"video": "videos/epNNN-slug.mp4", "title": "...", "description": "...", "publish_at": "2026-12-20T00:00:00Z",
-   "tags": ["..."], "category_id": "26"}
+   "tags": ["..."], "category_id": "26", "thumbnail": "videos/epNNN-slug-wide-thumb.jpg"}   # thumbnail はなくてよい
 上げたら youtube-queue/done/<名前>.json に動画のIDを書く（2回上げないため）。
 公開は YouTube 自身が publish_at に行う。それまでは「非公開（予約）」なので、かいとさんは YouTube Studio で見て止められる。
 """
@@ -64,6 +64,17 @@ def upload(tok, path, snippet, status):
         return http("PUT", where, f.read(), {"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
 
 
+def set_thumbnail(tok, video_id, path):
+    """サムネイルを付ける（2026-12-14〜 横長版）。失敗しても動画はそのまま（チャンネルの電話確認がまだだと 403 になる）"""
+    try:
+        with open(path, "rb") as f:
+            http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}", f.read(),
+                 {"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"})
+        return "ok"
+    except SystemExit as e:   # http() はエラーを SystemExit にする
+        return f"failed: {str(e)[:300]}"
+
+
 def parse(iso):
     return dt.datetime.fromisoformat(iso.replace("Z", "+00:00"))
 
@@ -94,6 +105,9 @@ def cmd_upload(tok):
         rec = {"id": v["id"], "url": f"https://www.youtube.com/watch?v={v['id']}",
                "publish_at": status["publishAt"], "uploaded_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
                "status": v.get("status", {})}
+        if q.get("thumbnail"):
+            rec["thumbnail"] = set_thumbnail(tok, v["id"], os.path.join(ROOT, q["thumbnail"]))
+            print(f"{name}: サムネイル {rec['thumbnail']}")
         json.dump(rec, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(f"{name}: 予約で上げました {rec['url']}（公開 {rec['publish_at']}）")
     return 1 if bad else 0
