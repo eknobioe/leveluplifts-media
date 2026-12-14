@@ -1,7 +1,40 @@
 {
- "updated_at": "2026-12-14T00:21:01Z",
+ "updated_at": "2026-12-14T23:35:12Z",
  "subscribers": 0,
  "videos": [
+  {
+   "id": "BtNVQLvr4h4",
+   "title": "Food Myth #1: Fridge rice = same blood sugar spike? 🍚 #shorts",
+   "published_at": "2026-12-14T12:00:20Z",
+   "privacy": "public",
+   "publish_at": null,
+   "duration": "PT30S",
+   "views": 212,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "MwWNin0OKIk",
+   "title": "Body Myth #2: Does stretching prevent injuries? #shorts",
+   "published_at": "2026-12-14T00:57:47Z",
+   "privacy": "private",
+   "publish_at": "2026-12-16T00:00:00Z",
+   "duration": "PT27S",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "jCB_46_cIrk",
+   "title": "The full story: stretching vs strength (25 trials) #shorts",
+   "published_at": "2026-12-14T00:57:45Z",
+   "privacy": "private",
+   "publish_at": "2026-12-16T12:00:00Z",
+   "duration": "PT1M23S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   {
    "id": "IJZx5gKGWu4",
    "title": "Brain Myth #1: Do habits really take 21 days? #shorts",
@@ -9,7 +42,7 @@
    "privacy": "public",
    "publish_at": null,
    "duration": "PT29S",
-   "views": 2,
+   "views": 15,
    "likes": 0,
    "comments": 0
   },
@@ -20,7 +53,7 @@
    "privacy": "public",
    "publish_at": null,
    "duration": "PT29S",
-   "views": 9,
+   "views": 12,
    "likes": 0,
    "comments": 0
   },
@@ -36,24 +69,13 @@
    "comments": 0
   },
   {
-   "id": "BtNVQLvr4h4",
-   "title": "Food Myth #1: Fridge rice = same blood sugar spike? 🍚 #shorts",
-   "published_at": "2026-12-13T09:18:24Z",
-   "privacy": "private",
-   "publish_at": "2026-12-14T12:00:00Z",
-   "duration": "PT30S",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  {
    "id": "miKLnuQb_ig",
    "title": "Body Myth #1: Do you really need 10,000 steps a day? #shorts",
    "published_at": "2026-12-13T01:17:25Z",
    "privacy": "public",
    "publish_at": null,
    "duration": "PT25S",
-   "views": 805,
+   "views": 811,
    "likes": 7,
    "comments": 0
   },
