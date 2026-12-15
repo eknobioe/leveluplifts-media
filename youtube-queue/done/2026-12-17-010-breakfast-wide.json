@@ -1,0 +1,17 @@
+{
+  "id": "mTIcXicw9O8",
+  "url": "https://www.youtube.com/watch?v=mTIcXicw9O8",
+  "publish_at": "2026-12-17T12:00:00Z",
+  "uploaded_at": "2026-12-15T00:58:51Z",
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-17T12:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "thumbnail": "failed: YouTubeのエラー（403）: {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    \"errors\": [\n      {\n        \"message\": \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\",\n    "
+}
