@@ -1,0 +1,54 @@
+# Instagram と Threads に直接出す・数字を読む・鍵をのばす（無料の GitHub Actions）。中身は .github/scripts/meta_post.py
+name: Instagram・Threads
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post（出す） / check（鍵の確認） / setup（最初の1回） / refresh（鍵をのばす） / stats（数字）"
+        default: check
+  schedule:
+    - cron: "4,19,34,49 * * * *"     # 15分ごと：時刻が来たものを出す
+    - cron: "41 22 * * *"            # 毎朝 7:41（日本時間）：数字を読む
+    - cron: "23 3 * * 1"             # 毎週月曜 12:23（日本時間）：鍵の期限（60日）をのばす
+
+permissions:
+  contents: write
+
+concurrency:
+  group: meta
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            meta-queue
+            youtube-queue
+            meta-stats.json
+      - name: 実行
+        env:
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '41 22 * * *' && 'stats') || (github.event.schedule == '23 3 * * 1' && 'refresh') || 'post' }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          GH_TOKEN: ${{ secrets.META_PAT }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 .github/scripts/meta_post.py "$MODE"
+      - name: 記録を保存
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in meta-queue/done meta-stats.json; do if [ -e "$f" ]; then git add "$f"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Instagram・Threadsの記録を更新（出した投稿・数字）"
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          fi
