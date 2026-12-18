@@ -179,6 +179,14 @@ def cmd_comments(tok):
 def cmd_reply(tok):
     """comments/replies/*.json（{"replies": [{"parent_id": "...", "text": "..."}]}）のまだ出していない返信を出す。"""
     os.makedirs(os.path.join(COMMENTS, "replies", "done"), exist_ok=True)
+    waiting = [p for p in glob.glob(os.path.join(COMMENTS, "replies", "*.json"))
+               if not os.path.exists(os.path.join(COMMENTS, "replies", "done", os.path.basename(p)))]
+    if not waiting:
+        return 0
+    if "https://www.googleapis.com/auth/youtube.force-ssl" not in scopes(tok):
+        # 返信の許可がない鍵：送らずにためておく（done に入れないので、鍵を入れかえたあと次の回に出る）
+        print(f"返信 {len(waiting)} ファイルは待ち：鍵に youtube.force-ssl の許可がまだない")
+        return 0
     bad, sent = False, 0
     for path in sorted(glob.glob(os.path.join(COMMENTS, "replies", "*.json"))):
         name = os.path.basename(path)
@@ -269,7 +277,10 @@ def main(argv):
     tok = token()
     rc = cmds[mode](tok)
     if mode == "upload":            # 予約のあと、返信の待ちがあれば出す（どちらも2回は出さない）
-        rc = max(rc, cmd_reply(tok))
+        try:                        # 返信がうまくいかなくても、動画の予約の結果は変えない
+            cmd_reply(tok)
+        except SystemExit as e:
+            print("返信を出せませんでした:", str(e)[:300])
     if mode == "stats":             # 毎朝の数字のあと、コメントも集める
         try:
             cmd_comments(tok)
