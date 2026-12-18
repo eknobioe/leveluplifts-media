@@ -4,7 +4,14 @@ Bufferを使わないため（2026-12-13 かいとさん「YouTubeの投稿をCl
   python3 .github/scripts/yt_upload.py upload   # youtube-queue/*.json のまだ上げていないものを「予約」で上げる
   python3 .github/scripts/yt_upload.py check    # 鍵が正しいか、どのチャンネルかを表示するだけ
   python3 .github/scripts/yt_upload.py test     # 短い試しの動画を「限定公開」で上げ、公開の設定が効くか確かめて、すぐ消す
-  python3 .github/scripts/yt_upload.py stats    # チャンネルの全部の動画の数字を youtube-stats.json に書く
+  python3 .github/scripts/yt_upload.py stats    # チャンネルの全部の動画の数字を youtube-stats.json に書く（そのあとコメントも集める）
+  python3 .github/scripts/yt_upload.py comments # まだ返信していないコメントを comments/inbox.json に書く
+  python3 .github/scripts/yt_upload.py reply    # Claude が書いた comments/replies/*.json の返信を出す（upload のときも毎回やる）
+
+コメントの自動返信（2026-12-18〜 かいとさん「コメントへの自動返信」）：
+  毎朝の stats のあとに comments/inbox.json を書く → 毎日の自動タスク（Claude）が返し方の決まり
+  （my-claude-skills の levelup-lifts/notes/comment-replies.md）で返信を書き、comments/replies/<日付>.json に入れて push
+  → この Actions が出す。結果は comments/replies/done/ に残る。返信には youtube.force-ssl の権限が要る（check で確かめられる）
 
 鍵（YT_CLIENT_ID・YT_CLIENT_SECRET・YT_REFRESH_TOKEN）は GitHub の Secrets にだけある。ここやログには出さない。
 
@@ -27,6 +34,8 @@ API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 QUEUE = os.path.join(ROOT, "youtube-queue")
+COMMENTS = os.path.join(ROOT, "comments")
+MAX_REPLIES = 20   # 1回に出す返信の上限（1件50ユニット。1日の上限は10,000）
 
 
 def http(method, url, data=None, headers=None, raw=False):
@@ -113,11 +122,93 @@ def cmd_upload(tok):
     return 1 if bad else 0
 
 
+def scopes(tok):
+    try:
+        info = http("GET", "https://oauth2.googleapis.com/tokeninfo?access_token=" + urllib.parse.quote(tok))
+        return info.get("scope", "").split()
+    except SystemExit:
+        return []
+
+
 def cmd_check(tok):
     ch = get(tok, "channels", part="snippet,statistics", mine="true")["items"][0]
     print("つながったチャンネル:", ch["snippet"]["title"], "/ 登録者", ch["statistics"].get("subscriberCount"),
           "/ 動画", ch["statistics"].get("videoCount"))
+    sc = scopes(tok)
+    print("鍵の権限:", " ".join(s.rsplit("/", 1)[-1] for s in sc) or "（読めなかった）")
+    print("コメントの返信:", "できる" if any(s.endswith("youtube.force-ssl") for s in sc) else "できない（youtube.force-ssl の権限がない）")
     return 0
+
+
+def cmd_comments(tok):
+    """まだチャンネルから返信していないコメント（最近の100件の会話から）を comments/inbox.json に書く。"""
+    me = get(tok, "channels", part="id", mine="true")["items"][0]["id"]
+    titles = {}
+    try:
+        titles = {v["id"]: v["title"] for v in json.load(open(os.path.join(ROOT, "youtube-stats.json")))["videos"]}
+    except (OSError, KeyError, ValueError):
+        pass
+    done_ids = set()
+    for p in glob.glob(os.path.join(COMMENTS, "replies", "done", "*.json")):
+        for r in json.load(open(p, encoding="utf-8")).get("results", []):
+            if r.get("status") == "ok":
+                done_ids.add(r.get("parent_id"))
+    r = get(tok, "commentThreads", part="snippet,replies", allThreadsRelatedToChannelId=me,
+            maxResults=100, order="time", textFormat="plainText")
+    pending, total = [], 0
+    for th in r.get("items", []):
+        total += 1
+        top = th["snippet"]["topLevelComment"]
+        sn = top["snippet"]
+        if sn.get("authorChannelId", {}).get("value") == me or top["id"] in done_ids:
+            continue
+        if any(c["snippet"].get("authorChannelId", {}).get("value") == me for c in th.get("replies", {}).get("comments", [])):
+            continue
+        vid = th["snippet"].get("videoId", "")
+        pending.append({"id": top["id"], "video_id": vid, "video_title": titles.get(vid, ""),
+                        "author": sn.get("authorDisplayName", ""), "text": sn.get("textDisplay", "")[:1500],
+                        "likes": sn.get("likeCount", 0), "published_at": sn.get("publishedAt", "")})
+    os.makedirs(COMMENTS, exist_ok=True)
+    out = {"updated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "threads_checked": total, "pending": pending}
+    json.dump(out, open(os.path.join(COMMENTS, "inbox.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"コメント：最近の会話 {total} 件のうち、まだ返信していないもの {len(pending)} 件")
+    return 0
+
+
+def cmd_reply(tok):
+    """comments/replies/*.json（{"replies": [{"parent_id": "...", "text": "..."}]}）のまだ出していない返信を出す。"""
+    os.makedirs(os.path.join(COMMENTS, "replies", "done"), exist_ok=True)
+    bad, sent = False, 0
+    for path in sorted(glob.glob(os.path.join(COMMENTS, "replies", "*.json"))):
+        name = os.path.basename(path)
+        done = os.path.join(COMMENTS, "replies", "done", name)
+        if os.path.exists(done):
+            continue
+        results = []
+        for item in json.load(open(path, encoding="utf-8")).get("replies", []):
+            pid, text = item.get("parent_id", ""), (item.get("text") or "").strip()
+            if not pid or not text or len(text) > 500 or "http" in text.lower():
+                results.append({"parent_id": pid, "status": "skipped: 空・長すぎ・リンク入りは出さない"})
+                continue
+            if sent >= MAX_REPLIES:
+                results.append({"parent_id": pid, "status": "skipped: 1回の上限"})
+                continue
+            try:
+                c = http("POST", f"{API}/comments?part=snippet",
+                         json.dumps({"snippet": {"parentId": pid, "textOriginal": text}}).encode(),
+                         {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"})
+                results.append({"parent_id": pid, "status": "ok", "reply_id": c.get("id")})
+                sent += 1
+            except SystemExit as e:
+                msg = str(e)
+                why = "failed: 権限がない（youtube.force-ssl を足した鍵が要る）" if ("403" in msg and ("insufficient" in msg.lower() or "scope" in msg.lower())) else "failed: " + msg[:300]
+                results.append({"parent_id": pid, "status": why})
+                bad = True
+        json.dump({"done_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "results": results},
+                  open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"{name}: 返信 " + ", ".join(r["status"][:40] for r in results))
+    return 1 if bad else 0
 
 
 def cmd_test(tok):
@@ -167,14 +258,24 @@ def cmd_stats(tok):
 
 def main(argv):
     mode = (argv[:1] or ["upload"])[0]
-    cmds = {"upload": cmd_upload, "check": cmd_check, "test": cmd_test, "stats": cmd_stats}
+    cmds = {"upload": cmd_upload, "check": cmd_check, "test": cmd_test, "stats": cmd_stats,
+            "comments": cmd_comments, "reply": cmd_reply}
     if mode not in cmds:
-        raise SystemExit(f"知らない動かし方です: {mode}（upload / check / test / stats）")
+        raise SystemExit(f"知らない動かし方です: {mode}（upload / check / test / stats / comments / reply）")
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             print(f"GitHub の Secrets に {k} がまだないので、何もしません")
             return 0
-    return cmds[mode](token())
+    tok = token()
+    rc = cmds[mode](tok)
+    if mode == "upload":            # 予約のあと、返信の待ちがあれば出す（どちらも2回は出さない）
+        rc = max(rc, cmd_reply(tok))
+    if mode == "stats":             # 毎朝の数字のあと、コメントも集める
+        try:
+            cmd_comments(tok)
+        except SystemExit as e:
+            print("コメントを集められませんでした:", str(e)[:300])
+    return rc
 
 
 if __name__ == "__main__":
