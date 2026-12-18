@@ -359,7 +359,33 @@ def cmd_viral(tok):
            "short": top("short", "search", 12),     # 自分たちの話題で伸びている縦の動画
            "long": top("long", "search", 12),       # 自分たちの話題で伸びている横の動画（6分〜）
            "trending": top("any", "trending", 10)}  # アメリカの急上昇（話題はちがうが、題の付け方・ミーム・編集を見る）
-    os.makedirs(VIRAL, exist_ok=True)
+    # 上位の動画は、見た人のコメント上位（何が刺さったか）とサムネイルも集める。1本1ユニット
+    thumbs = os.path.join(VIRAL, "thumbs")
+    os.makedirs(thumbs, exist_ok=True)
+    for r in out["short"][:4] + out["long"][:4] + out["trending"][:2]:
+        try:
+            c = get(tok, "commentThreads", part="snippet", videoId=r["id"], order="relevance", maxResults=15, textFormat="plainText")
+            r["top_comments"] = [{"text": i["snippet"]["topLevelComment"]["snippet"]["textDisplay"][:300],
+                                  "likes": i["snippet"]["topLevelComment"]["snippet"].get("likeCount", 0)} for i in c.get("items", [])]
+        except SystemExit:
+            r["top_comments"] = []   # コメントが閉じている動画
+        try:
+            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{r['id']}/mqdefault.jpg", timeout=30) as f:
+                open(os.path.join(thumbs, r["id"] + ".jpg"), "wb").write(f.read())
+            r["thumb"] = f"viral/thumbs/{r['id']}.jpg"
+        except Exception:
+            pass
+    keep = {r["id"] for k in ("short", "long", "trending") for r in out[k]}
+    for old in glob.glob(os.path.join(VIRAL, "20*.json")):   # 最近7日の記録にあるサムネイルだけ残す
+        try:
+            if (now.date() - dt.date.fromisoformat(os.path.basename(old)[:10])).days <= 7:
+                d = json.load(open(old, encoding="utf-8"))
+                keep |= {r["id"] for k in ("short", "long", "trending") for r in d.get(k, [])}
+        except Exception:
+            pass
+    for old in glob.glob(os.path.join(thumbs, "*.jpg")):
+        if os.path.basename(old)[:-4] not in keep:
+            os.remove(old)
     for name in ("latest.json", now.strftime("%Y-%m-%d") + ".json"):
         json.dump(out, open(os.path.join(VIRAL, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for old in glob.glob(os.path.join(VIRAL, "20*.json")):   # 30日より古いものは消す（リポジトリを小さく）
