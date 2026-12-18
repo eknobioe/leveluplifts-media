@@ -340,20 +340,32 @@ def cmd_viral(tok):
             "outlier": round(views / max(sb or 0, 1000), 1),   # 登録者の何倍見られたか（小さいチャンネルのバズを見つける）
             "found_by": found[v["id"]], "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "",
         })
-    def top(kind, k=12):
-        xs = [r for r in rows if r["kind"] == kind and r["views"] >= 10000]
+    import re
+    skip = re.compile(r"trailer|teaser|official (video|audio|music)|lyric|playlist|\blive\b|🔴|stream|podcast|full match|highlights", re.I)
+    def ok(r):   # 分析に使えるもの：英語・予告や配信や音楽でない・長すぎない
+        t = r["title"]
+        letters = [c for c in t if c.isalpha()]
+        if letters and sum(c.isascii() for c in letters) / len(letters) < 0.8:
+            return False
+        if r["lang"] and not r["lang"].lower().startswith("en"):
+            return False
+        return not skip.search(t) and r["seconds"] <= 3600 and r["views"] >= 10000
+    def top(kind, src, k):
+        xs = [r for r in rows if ok(r) and (kind == "any" or r["kind"] == kind) and r["found_by"].startswith(src)]
         xs.sort(key=lambda r: r["views_per_day"] * min(max(r["outlier"], 1), 20) ** 0.5, reverse=True)
         return xs[:k]
     out = {"updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "queries": queries,
-           "how": "最近7日・アメリカ・英語・全年齢（safeSearch strict・子ども向け設定は除く）。並びは 1日あたりの再生 × 登録者の何倍か",
-           "short": top("short"), "long": top("long")}
+           "how": "最近7日・アメリカ・英語・全年齢（safeSearch strict・子ども向け設定は除く）。予告・配信・音楽・英語でないものは除く。並びは 1日あたりの再生 × 登録者の何倍か",
+           "short": top("short", "search", 12),     # 自分たちの話題で伸びている縦の動画
+           "long": top("long", "search", 12),       # 自分たちの話題で伸びている横の動画（6分〜）
+           "trending": top("any", "trending", 10)}  # アメリカの急上昇（話題はちがうが、題の付け方・ミーム・編集を見る）
     os.makedirs(VIRAL, exist_ok=True)
     for name in ("latest.json", now.strftime("%Y-%m-%d") + ".json"):
         json.dump(out, open(os.path.join(VIRAL, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for old in glob.glob(os.path.join(VIRAL, "20*.json")):   # 30日より古いものは消す（リポジトリを小さく）
         if (now.date() - dt.date.fromisoformat(os.path.basename(old)[:10])).days > 30:
             os.remove(old)
-    print(f"バズの候補を書きました：縦 {len(out['short'])} 本・横 {len(out['long'])} 本（言葉: {', '.join(queries)}）")
+    print(f"バズの候補を書きました：縦 {len(out['short'])} 本・横 {len(out['long'])} 本・急上昇 {len(out['trending'])} 本（言葉: {', '.join(queries)}）")
     return 0
 
 
