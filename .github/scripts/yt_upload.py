@@ -7,6 +7,12 @@ Bufferを使わないため（2026-12-13 かいとさん「YouTubeの投稿をCl
   python3 .github/scripts/yt_upload.py stats    # チャンネルの全部の動画の数字を youtube-stats.json に書く（そのあとコメントも集める）
   python3 .github/scripts/yt_upload.py comments # まだ返信していないコメントを comments/inbox.json に書く
   python3 .github/scripts/yt_upload.py reply    # Claude が書いた comments/replies/*.json の返信を出す（upload のときも毎回やる）
+  python3 .github/scripts/yt_upload.py viral    # 英語圏で最近7日に伸びている縦・横の動画を viral/latest.json に書く（stats のあとにも毎回やる）
+
+バズの分析（2026-12-18〜 かいとさん「日々、バズっている動画を分析して、ネタと編集、横も縦も取り入れる」）：
+  毎朝の stats のあとに viral/latest.json（と viral/<日付>.json）を書く → 毎日の自動タスク（Claude）が
+  縦1本・横1本を選んで中身を分析し、ネタと編集をその日のショートと週の長い動画に取り入れる。
+  使うのは検索（1回100ユニット）を VIRAL_SEARCHES 回まで。1日の上限 10,000 の中に収まる。
 
 コメントの自動返信（2026-12-18〜 かいとさん「コメントへの自動返信」）：
   毎朝の stats のあとに comments/inbox.json を書く → 毎日の自動タスク（Claude）が返し方の決まり
@@ -35,7 +41,14 @@ UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 QUEUE = os.path.join(ROOT, "youtube-queue")
 COMMENTS = os.path.join(ROOT, "comments")
-MAX_REPLIES = 20   # 1回に出す返信の上限（1件50ユニット。1日の上限は10,000）
+MAX_REPLIES = 20
+VIRAL = os.path.join(ROOT, "viral")
+VIRAL_SEARCHES = 8  # 1日の検索の回数（4つの言葉 × 縦・横）
+# 日ごとに4つずつ入れかえて使う（全年齢。自分たちの話題＋面白い動画・ミーム・アニメの編集を見るための言葉）
+VIRAL_QUERIES = ["health myth", "body facts", "science explained funny", "animated explainer",
+                 "gym myth", "sleep science", "food science", "brain facts",
+                 "what happens if", "tier list", "funny animation", "meme compilation science",
+                 "nutrition myth", "human body animation", "i tried for 30 days", "science experiment"]   # 1回に出す返信の上限（1件50ユニット。1日の上限は10,000）
 
 
 def http(method, url, data=None, headers=None, raw=False):
@@ -264,12 +277,92 @@ def cmd_stats(tok):
     return 0
 
 
+def seconds(iso_dur):
+    """PT1H2M3S → 秒"""
+    import re
+    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_dur or "")
+    if not m:
+        return 0
+    d, h, mi, se = (int(x or 0) for x in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + se
+
+
+def cmd_viral(tok):
+    now = dt.datetime.now(dt.timezone.utc)
+    after = (now - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    day = now.timetuple().tm_yday
+    n = VIRAL_SEARCHES // 2
+    queries = [VIRAL_QUERIES[(day * n + i) % len(VIRAL_QUERIES)] for i in range(n)]
+    found = {}   # id → どの言葉で見つけたか
+    for q in queries:
+        for dur in ("short", "medium"):   # short=4分未満（縦の動画が入る） medium=4〜20分（横の長い動画）
+            try:
+                r = get(tok, "search", part="id", q=q, type="video", order="viewCount", publishedAfter=after,
+                        regionCode="US", relevanceLanguage="en", safeSearch="strict", videoDuration=dur, maxResults=25)
+            except SystemExit as e:
+                print("検索できませんでした:", q, dur, str(e)[:200])
+                continue
+            for it in r.get("items", []):
+                found.setdefault(it["id"]["videoId"], f"search: {q}")
+    try:   # アメリカの「急上昇」（1ユニット）。ミーム・はやりの編集を見るため
+        r = get(tok, "videos", part="id", chart="mostPopular", regionCode="US", maxResults=50)
+        for it in r.get("items", []):
+            found.setdefault(it["id"], "trending US")
+    except SystemExit as e:
+        print("急上昇を読めませんでした:", str(e)[:200])
+    ids, vids = list(found), []
+    for i in range(0, len(ids), 50):
+        r = get(tok, "videos", part="snippet,statistics,contentDetails,status", id=",".join(ids[i:i + 50]))
+        vids += r.get("items", [])
+    chans = {v["snippet"]["channelId"] for v in vids}
+    subs = {}
+    chans = list(chans)
+    for i in range(0, len(chans), 50):
+        r = get(tok, "channels", part="statistics", id=",".join(chans[i:i + 50]))
+        for c in r.get("items", []):
+            st = c.get("statistics", {})
+            subs[c["id"]] = None if st.get("hiddenSubscriberCount") else int(st.get("subscriberCount", 0))
+    rows = []
+    for v in vids:
+        sn, st = v["snippet"], v.get("statistics", {})
+        if v.get("status", {}).get("madeForKids"):
+            continue
+        views = int(st.get("viewCount", 0))
+        age_days = max((now - parse(sn["publishedAt"])).total_seconds() / 86400, 0.25)
+        sec = seconds(v["contentDetails"]["duration"])
+        sb = subs.get(sn["channelId"])
+        rows.append({
+            "id": v["id"], "url": f"https://www.youtube.com/watch?v={v['id']}", "title": sn["title"],
+            "channel": sn["channelTitle"], "subscribers": sb, "published_at": sn["publishedAt"],
+            "seconds": sec, "kind": "short" if sec <= 180 else ("long" if sec >= 360 else "mid"),
+            "views": views, "likes": int(st.get("likeCount", 0)), "comments": int(st.get("commentCount", 0)),
+            "views_per_day": round(views / age_days),
+            "outlier": round(views / max(sb or 0, 1000), 1),   # 登録者の何倍見られたか（小さいチャンネルのバズを見つける）
+            "found_by": found[v["id"]], "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "",
+        })
+    def top(kind, k=12):
+        xs = [r for r in rows if r["kind"] == kind and r["views"] >= 10000]
+        xs.sort(key=lambda r: r["views_per_day"] * min(max(r["outlier"], 1), 20) ** 0.5, reverse=True)
+        return xs[:k]
+    out = {"updated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "queries": queries,
+           "how": "最近7日・アメリカ・英語・全年齢（safeSearch strict・子ども向け設定は除く）。並びは 1日あたりの再生 × 登録者の何倍か",
+           "short": top("short"), "long": top("long")}
+    os.makedirs(VIRAL, exist_ok=True)
+    for name in ("latest.json", now.strftime("%Y-%m-%d") + ".json"):
+        json.dump(out, open(os.path.join(VIRAL, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for old in glob.glob(os.path.join(VIRAL, "20*.json")):   # 30日より古いものは消す（リポジトリを小さく）
+        if (now.date() - dt.date.fromisoformat(os.path.basename(old)[:10])).days > 30:
+            os.remove(old)
+    print(f"バズの候補を書きました：縦 {len(out['short'])} 本・横 {len(out['long'])} 本（言葉: {', '.join(queries)}）")
+    return 0
+
+
 def main(argv):
     mode = (argv[:1] or ["upload"])[0]
     cmds = {"upload": cmd_upload, "check": cmd_check, "test": cmd_test, "stats": cmd_stats,
-            "comments": cmd_comments, "reply": cmd_reply}
+            "comments": cmd_comments, "reply": cmd_reply, "viral": cmd_viral}
     if mode not in cmds:
-        raise SystemExit(f"知らない動かし方です: {mode}（upload / check / test / stats / comments / reply）")
+        raise SystemExit(f"知らない動かし方です: {mode}（upload / check / test / stats / comments / reply / viral）")
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         if not os.environ.get(k):
             print(f"GitHub の Secrets に {k} がまだないので、何もしません")
@@ -286,6 +379,10 @@ def main(argv):
             cmd_comments(tok)
         except SystemExit as e:
             print("コメントを集められませんでした:", str(e)[:300])
+        try:                        # バズの候補も集める（失敗しても数字の結果は変えない）
+            cmd_viral(tok)
+        except (SystemExit, Exception) as e:
+            print("バズの候補を集められませんでした:", str(e)[:300])
     return rc
 
 

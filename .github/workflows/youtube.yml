@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "upload（上げる・返信を出す） / check（鍵の確認） / test（試しに上げて消す） / stats（数字とコメント） / comments / reply"
+        description: "upload（上げる・返信を出す） / check（鍵の確認） / test（試しに上げて消す） / stats（数字・コメント・バズの候補） / comments / reply / viral（バズの候補だけ）"
         default: upload
   schedule:
-    - cron: "17 22 * * *"             # 毎朝 7:17（日本時間）に数字を読む
+    - cron: "17 22 * * *"             # 毎朝 7:17（日本時間）に数字を読み、コメントとバズの候補を集める
 
 permissions:
   contents: write
@@ -38,8 +38,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in youtube-queue/done youtube-stats.json comments/inbox.json comments/replies/done; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in youtube-queue/done youtube-stats.json comments/inbox.json comments/replies/done viral; do if [ -e "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
-            git commit -m "YouTubeの記録を更新（上げた動画・数字・コメント）"
+            git commit -m "YouTubeの記録を更新（上げた動画・数字・コメント・バズの候補）"
             git pull --rebase origin main && git push origin HEAD:main
           fi
