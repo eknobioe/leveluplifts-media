@@ -1,0 +1,24 @@
+{
+  "id": "GqZOQBU57Ro",
+  "why": "2026-12-19 かいとさん「音楽が怖い、見ようと思わない」。ミームを多くした明るい版に作り直すので、古い版の公開を止める",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-20T12:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-19T06:50:13Z"
+}
