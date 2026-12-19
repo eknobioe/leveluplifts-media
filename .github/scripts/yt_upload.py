@@ -7,6 +7,7 @@ Bufferを使わないため（2026-12-13 かいとさん「YouTubeの投稿をCl
   python3 .github/scripts/yt_upload.py stats    # チャンネルの全部の動画の数字を youtube-stats.json に書く（そのあとコメントも集める）
   python3 .github/scripts/yt_upload.py comments # まだ返信していないコメントを comments/inbox.json に書く
   python3 .github/scripts/yt_upload.py reply    # Claude が書いた comments/replies/*.json の返信を出す（upload のときも毎回やる）
+  （upload のときは youtube-queue/hold/*.json の動画の予約も止める：非公開・予約なしにするだけで、消さない）
   python3 .github/scripts/yt_upload.py viral    # 英語圏で最近7日に伸びている縦・横の動画を viral/latest.json に書く（stats のあとにも毎回やる）
 
 バズの分析（2026-12-18〜 かいとさん「日々、バズっている動画を分析して、ネタと編集、横も縦も取り入れる」）：
@@ -133,6 +134,38 @@ def cmd_upload(tok):
         json.dump(rec, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(f"{name}: 予約で上げました {rec['url']}（公開 {rec['publish_at']}）")
     return 1 if bad else 0
+
+
+def cmd_hold(tok):
+    """youtube-queue/hold/<名前>.json（{"id": "動画のID", "why": "理由"}）の動画の予約を止める。
+    消さずに「非公開・予約なし」にするだけ（YouTube Studio であとから公開・予約し直せる）。2回はやらない。"""
+    hold = os.path.join(QUEUE, "hold")
+    if not os.path.isdir(hold):
+        return 0
+    os.makedirs(os.path.join(hold, "done"), exist_ok=True)
+    bad = 0
+    for path in sorted(glob.glob(os.path.join(hold, "*.json"))):
+        name = os.path.basename(path)
+        done = os.path.join(hold, "done", name)
+        if os.path.exists(done):
+            continue
+        q = json.load(open(path, encoding="utf-8"))
+        try:
+            st = get(tok, "videos", part="status", id=q["id"])["items"][0]["status"]
+            body = {"id": q["id"], "status": {"privacyStatus": "private",
+                    "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+                    "containsSyntheticMedia": st.get("containsSyntheticMedia", True),
+                    "embeddable": st.get("embeddable", True), "license": st.get("license", "youtube")}}
+            v = http("PUT", f"{API}/videos?part=status", data=json.dumps(body).encode(),
+                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+            rec = {"id": q["id"], "why": q.get("why", ""), "before": st, "after": v.get("status", {}),
+                   "held_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            json.dump(rec, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print(f"{name}: 予約を止めました（非公開・予約なし） {q['id']}")
+        except (SystemExit, Exception) as e:
+            print(f"{name}: 予約を止められませんでした: {str(e)[:300]}")
+            bad = 1
+    return bad
 
 
 def scopes(tok):
@@ -407,6 +440,8 @@ def main(argv):
             return 0
     tok = token()
     rc = cmds[mode](tok)
+    if mode == "upload":            # 止める予約があれば止める（上げるより後でも、公開の時刻より前なら効く）
+        rc = cmd_hold(tok) or rc
     if mode == "upload":            # 予約のあと、返信の待ちがあれば出す（どちらも2回は出さない）
         try:                        # 返信がうまくいかなくても、動画の予約の結果は変えない
             cmd_reply(tok)
