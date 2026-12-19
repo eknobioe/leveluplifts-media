@@ -1,1173 +1,1068 @@
 {
- "updated_at": "2026-12-18T22:45:00Z",
+ "updated_at": "2026-12-19T22:42:10Z",
  "queries": [
-  "health myth",
-  "body facts",
-  "science explained funny",
-  "animated explainer"
+  "gym myth",
+  "sleep science",
+  "food science",
+  "brain facts"
  ],
  "how": "最近7日・アメリカ・英語・全年齢（safeSearch strict・子ども向け設定は除く）。予告・配信・音楽・英語でないものは除く。並びは 1日あたりの再生 × 登録者の何倍か",
  "short": [
   {
-   "id": "_3xyqRUo-0U",
-   "url": "https://www.youtube.com/watch?v=_3xyqRUo-0U",
-   "title": "These Playing Cards Let You See Through the Human Body 🃏🫀",
-   "channel": "History Seeker",
-   "subscribers": 278000,
-   "published_at": "2026-12-14T12:58:54Z",
-   "seconds": 8,
+   "id": "-vEZeNoS4_Y",
+   "url": "https://www.youtube.com/watch?v=-vEZeNoS4_Y",
+   "title": "I Boiled an Egg for an Hour 🥚 | Part 2",
+   "channel": "Mosondz Chef",
+   "subscribers": 1130,
+   "published_at": "2026-12-15T21:31:54Z",
+   "seconds": 21,
    "kind": "short",
-   "views": 4383686,
-   "likes": 31609,
-   "comments": 453,
-   "views_per_day": 994705,
-   "outlier": 15.8,
-   "found_by": "search: body facts",
+   "views": 4090626,
+   "likes": 15939,
+   "comments": 398,
+   "views_per_day": 1010331,
+   "outlier": 3620.0,
+   "found_by": "search: food science",
    "lang": "en",
    "top_comments": [
     {
-     "text": "Memorize the deck and you can immediately tell which cards someone has in their hands.",
-     "likes": 2013
+     "text": "How do you like your egg yolk? Drop your pick below! 👇",
+     "likes": 23
     },
     {
-     "text": "\"Let's shuffle the deck!\"",
-     "likes": 339
+     "text": "7 and 11 minutes",
+     "likes": 474
     },
     {
-     "text": "THE VSAUCE CARDS!!",
-     "likes": 592
+     "text": "7 mins is perfection",
+     "likes": 132
     },
     {
-     "text": "Oh, God, it's JoJo's punishment card.\n\nWhat a sick card set, but then again it's pretty sick cards boy.",
-     "likes": 72
+     "text": "15 mins",
+     "likes": 294
     },
     {
-     "text": "Sobert learned his lesson now",
-     "likes": 8
-    },
-    {
-     "text": "\"Hey, Vsauce, Michael here\"",
-     "likes": 9
-    },
-    {
-     "text": "Now this is what I want for Christmas",
-     "likes": 20
-    },
-    {
-     "text": "\"hey vsauce micheal here\"\nIs the only way i heard from these things",
-     "likes": 7
-    },
-    {
-     "text": "The boss when you trybto discover his identity",
-     "likes": 173
-    },
-    {
-     "text": "Vsauce is peak ball knowledge",
+     "text": "11,15 and 30 min is perfect, cuz 3, 5 and 7 min has a risk of salmonella.",
      "likes": 10
     },
     {
-     "text": "Sick idea, but impossible to play with. We sell some transparent cards at my workplace, it's such a weird gimmick",
-     "likes": 120
+     "text": "30min is perfection",
+     "likes": 69
     },
     {
-     "text": "\"your turn.\"\n\"Liver, i win!\"",
-     "likes": 3
+     "text": "5 mins are best to eat",
+     "likes": 26
     },
     {
-     "text": "“That’ll be all, everyone. You can forget about Sorbet and Gelato now…”",
-     "likes": 18
+     "text": "11 min team here",
+     "likes": 68
     },
     {
-     "text": "Colossal titan doing side quests now😭",
-     "likes": 2
+     "text": "7 minutes, 7 minutes that all i will spend to play with you 😂😂",
+     "likes": 1
     },
     {
-     "text": "Looks like a tool album.",
-     "likes": 9
+     "text": "I mean do we start the timer when the water starts boiling ? Or as soon as it’s heating ?",
+     "likes": 0
+    },
+    {
+     "text": "Temperature?",
+     "likes": 1
+    },
+    {
+     "text": "is this after boiling",
+     "likes": 0
+    },
+    {
+     "text": "I steam them in a basket I’ve learned it works better then boiling because the water doesn’t cool down when you put them in. I steam them for 13 minutes and they are fully cooked but not discolored like the 15 minutes plus ones",
+     "likes": 1
+    },
+    {
+     "text": "5 and 7 is the best",
+     "likes": 108
+    },
+    {
+     "text": "Those in our school should definitely be 1 hour",
+     "likes": 1
     }
    ],
-   "thumb": "viral/thumbs/_3xyqRUo-0U.jpg"
+   "thumb": "viral/thumbs/-vEZeNoS4_Y.jpg"
   },
   {
-   "id": "Abjkj5c9VKo",
-   "url": "https://www.youtube.com/watch?v=Abjkj5c9VKo",
-   "title": "🚽 That bend under your toilet has a job—and you’d notice if it disappeared 🤢",
-   "channel": "NowYouAre",
-   "subscribers": 2270,
-   "published_at": "2026-12-17T20:53:35Z",
-   "seconds": 95,
+   "id": "S7w1rgTr-e0",
+   "url": "https://www.youtube.com/watch?v=S7w1rgTr-e0",
+   "title": "Someone Finally Cracked Nutella's Secret Recipe! 🍫🤯",
+   "channel": "BehindItAll",
+   "subscribers": 53900,
+   "published_at": "2026-12-15T20:48:31Z",
+   "seconds": 38,
    "kind": "short",
-   "views": 569535,
-   "likes": 4396,
-   "comments": 22,
-   "views_per_day": 528630,
-   "outlier": 250.9,
-   "found_by": "search: animated explainer",
+   "views": 2109741,
+   "likes": 45382,
+   "comments": 620,
+   "views_per_day": 517230,
+   "outlier": 39.1,
+   "found_by": "search: food science",
    "lang": "en",
    "top_comments": [
     {
-     "text": "And it goes on forever",
+     "text": "People did NOT sell their kidneys for Nutella bro 😭🤞",
+     "likes": 1057
+    },
+    {
+     "text": "Just the entire video:",
+     "likes": 467
+    },
+    {
+     "text": "Homemade Nutella Recipe 🍫🌰\nIngredients:\n• 2 cups (240g) hazelnuts\n• 1/4 tsp pure vanilla extract\n• 1/4 cup cocoa powder\n• 1/3 cup sweetener of choice\n• 1/4 tsp salt\n• 1/2 cup milk of choice OR 2 tbsp oil (optional)\nInstructions:\n1. If unroasted, bake hazelnuts at 400°F (200°C) for 6–7 mins until lig",
+     "likes": 314
+    },
+    {
+     "text": "What kidney are we selling I can buy Nutella for like 5 bucks",
+     "likes": 172
+    },
+    {
+     "text": "Typa Nutella they down for kidney",
+     "likes": 53
+    },
+    {
+     "text": "And then they wonder why yt demonetises them and deletes there channel",
+     "likes": 28
+    },
+    {
+     "text": "Nobody selled their kidneys for Nutella bro. The Voice is ai but at least you should make the lines yourself I Guess your just lazy af",
+     "likes": 108
+    },
+    {
+     "text": "The recipe is literally on Nutella on one of the sides *check both*",
+     "likes": 26
+    },
+    {
+     "text": "\"nootella\" 😭🤞",
+     "likes": 3
+    },
+    {
+     "text": "The 'selling their kidneys js to afford it' always gets me ahh",
+     "likes": 1
+    },
+    {
+     "text": "bro pulled this story out of his ass 🫩",
+     "likes": 3
+    },
+    {
+     "text": "I’ve watch these videos that say the same thing but talk about snickers, Oreo,Hershey, and more",
+     "likes": 1
+    },
+    {
+     "text": "“A Nutella expert on TikTok”",
+     "likes": 0
+    },
+    {
+     "text": "Bro nobody will sell their kidneys  for nutella",
      "likes": 4
     },
     {
-     "text": "pov: Somenoe enters in the hole",
-     "likes": 3
-    },
-    {
-     "text": "thats the toilet entiresting good job🎉🎉🎉❤",
-     "likes": 2
-    },
-    {
-     "text": "You know buddy there's something called a toilet",
-     "likes": 1
-    },
-    {
-     "text": "At the first toilet in d1 what if I had diareah",
-     "likes": 0
-    },
-    {
-     "text": "How about just buy a toilet:)",
-     "likes": 0
-    },
-    {
-     "text": "Your outside",
-     "likes": 0
-    },
-    {
-     "text": "just buy a toilet",
-     "likes": 0
-    },
-    {
-     "text": "JUST BUY A TOILET GOSH 😭😭",
-     "likes": 9
-    },
-    {
-     "text": "This is how toilets were made",
-     "likes": 1
-    },
-    {
-     "text": "A yoo",
-     "likes": 0
-    },
-    {
-     "text": "This often same in filipino they scoop water and flush the toilet",
-     "likes": 1
-    },
-    {
-     "text": "I have sécurité toilet",
-     "likes": 0
-    },
-    {
-     "text": "Tabo",
-     "likes": 2
-    },
-    {
-     "text": "Why am I seeing a video about making a toilet",
+     "text": "I just want the name of the song \nThe full version is awesome",
      "likes": 0
     }
    ],
-   "thumb": "viral/thumbs/Abjkj5c9VKo.jpg"
+   "thumb": "viral/thumbs/S7w1rgTr-e0.jpg"
   },
   {
-   "id": "9vFXv1zh3Ow",
-   "url": "https://www.youtube.com/watch?v=9vFXv1zh3Ow",
-   "title": "You Don't Need to Worry About Your Body When You're Already Loved ❤️#shorts #funny #fyp",
-   "channel": "CleoCuddles",
-   "subscribers": 98400,
-   "published_at": "2026-12-13T19:41:42Z",
-   "seconds": 134,
+   "id": "b2tKybzmWSo",
+   "url": "https://www.youtube.com/watch?v=b2tKybzmWSo",
+   "title": "Oil vs Water: Popcorn, Beef, Tortilla & Rice 😳🔥💧",
+   "channel": "SplitBite",
+   "subscribers": 2270,
+   "published_at": "2026-12-17T21:00:31Z",
+   "seconds": 44,
    "kind": "short",
-   "views": 2440438,
-   "likes": 35322,
-   "comments": 71,
-   "views_per_day": 475970,
-   "outlier": 24.8,
-   "found_by": "search: body facts",
+   "views": 914643,
+   "likes": 4649,
+   "comments": 18,
+   "views_per_day": 441730,
+   "outlier": 402.9,
+   "found_by": "search: food science",
    "lang": "en-US",
    "top_comments": [
     {
-     "text": "Bro, literally has all the energy in the world. I’ve never seen anybody like that like bro what is your problem😅",
-     "likes": 17
-    },
-    {
-     "text": "We all share love ❤",
-     "likes": 33
-    },
-    {
-     "text": "Ja jem wszystko co mi do ręki wlezie a i tak mam taką samą talię ( to chyba w genach )",
-     "likes": 1
-    },
-    {
-     "text": "Wow😢",
-     "likes": 1
-    },
-    {
-     "text": "The bushes downstairs and my sibling said \"It's okay, maybe they live in a flower pot.\" 💀 Lmao 🤣🤣🤣",
-     "likes": 10
-    },
-    {
-     "text": "",
-     "likes": 0
-    },
-    {
-     "text": "",
-     "likes": 0
-    },
-    {
-     "text": "I all need to be loved 😊",
-     "likes": 0
-    },
-    {
-     "text": "Danm they are snatched",
-     "likes": 0
-    },
-    {
-     "text": "Yes 🥰",
-     "likes": 0
-    },
-    {
-     "text": "",
-     "likes": 1
-    },
-    {
-     "text": "you have a beautiful body always remember that❤❤❤",
-     "likes": 1
-    },
-    {
-     "text": "Yes 🥰🥰",
-     "likes": 1
-    },
-    {
-     "text": "LOVERRRR",
-     "likes": 0
-    },
-    {
-     "text": "Share with me that husband please 🥺🥺🙏 l also want that husband to be mine also please 🙏🎉❤",
+     "text": "Bro throwing the food😂😂",
      "likes": 3
+    },
+    {
+     "text": "",
+     "likes": 4
+    },
+    {
+     "text": "Wow itu nasi yah enak neyy",
+     "likes": 0
+    },
+    {
+     "text": "Beef should Be Ban😡😡😡",
+     "likes": 0
+    },
+    {
+     "text": "Beef 🍖 is Banned 🚫",
+     "likes": 0
+    },
+    {
+     "text": "",
+     "likes": 0
+    },
+    {
+     "text": "😊❤",
+     "likes": 0
+    },
+    {
+     "text": "احب الله",
+     "likes": 1
+    },
+    {
+     "text": "were or you from❤🎉",
+     "likes": 1
+    },
+    {
+     "text": "",
+     "likes": 1
     }
    ],
-   "thumb": "viral/thumbs/9vFXv1zh3Ow.jpg"
+   "thumb": "viral/thumbs/b2tKybzmWSo.jpg"
   },
   {
-   "id": "5hx5qLXpVMc",
-   "url": "https://www.youtube.com/watch?v=5hx5qLXpVMc",
-   "title": "Why New born cry after Birth?",
-   "channel": "Dr.gangadhar",
-   "subscribers": 2250,
-   "published_at": "2026-12-17T12:58:20Z",
-   "seconds": 46,
+   "id": "W7wRWDtl7Tc",
+   "url": "https://www.youtube.com/watch?v=W7wRWDtl7Tc",
+   "title": "She Showed What Happens To Cocoa In Milk 🤯🍫",
+   "channel": "Clushey",
+   "subscribers": 1410000,
+   "published_at": "2026-12-17T19:00:24Z",
+   "seconds": 14,
    "kind": "short",
-   "views": 404967,
-   "likes": 4511,
-   "comments": 30,
-   "views_per_day": 287738,
-   "outlier": 180.0,
-   "found_by": "search: science explained funny",
+   "views": 2848166,
+   "likes": 20831,
+   "comments": 361,
+   "views_per_day": 1322265,
+   "outlier": 2.0,
+   "found_by": "search: food science",
    "lang": "en",
    "top_comments": [
     {
-     "text": "Good information sir😊",
-     "likes": 7
+     "text": "The Milk in the cocoa powder",
+     "likes": 373
     },
     {
-     "text": "You gave information exactly teach in my mbbs college sir",
-     "likes": 3
+     "text": "It's yellow as we can see that she tried it many times so a little bit of it has mixed if you don't believe me see for yourself her knife has cocoa powder on it",
+     "likes": 194
     },
     {
-     "text": "Good information",
+     "text": "",
+     "likes": 21
+    },
+    {
+     "text": "WHY IS COCAO POWEDER HOMOPHOBIC?!",
+     "likes": 43
+    },
+    {
+     "text": "The starting sorta gives vibes of \" This is a rock,and this is water.\"",
+     "likes": 0
+    },
+    {
+     "text": "Bro just made the auto dryer machine",
      "likes": 1
     },
     {
-     "text": "👌 sir",
-     "likes": 1
-    },
-    {
-     "text": "Amma❤️❤️❤️🙏",
+     "text": "Saw a other video and it was cut into 2 parts so it sounded like mi-Lk😭",
      "likes": 0
     },
     {
-     "text": "🙏🏼🙏🏼",
+     "text": "“The cocoa powder is hydrophobic” that sounds like it’s scared of liquid",
      "likes": 0
     },
     {
-     "text": "🙌",
+     "text": "\"This is cocoa powder and this is milk.\" \nit's giving:",
      "likes": 0
     },
     {
-     "text": "🙌😊",
-     "likes": 0
-    },
-    {
-     "text": "❤",
-     "likes": 0
-    },
-    {
-     "text": "🙏🙏🙏🙏🙏🙏🙏",
-     "likes": 0
-    },
-    {
-     "text": "😊",
-     "likes": 0
-    },
-    {
-     "text": "Super information ❤❤",
-     "likes": 5
-    },
-    {
-     "text": "E ಕೆಟ್ಟ ಪ್ರಪಂಚದಲ್ಲಿ ಬದುಕಬೇಕಲ್ಲ ಅಂತ ಅಳುತ್ತದೆ.",
+     "text": "That's actually badass",
      "likes": 2
     },
     {
-     "text": "ಈ ಭೂಮಿಗೆ ಯಾಕ್ ಬಂದೆ ಅಂತ ಅಳುತ್ತೆ",
+     "text": "Mama Coco did some Coco",
      "likes": 0
     },
     {
-     "text": "ಅಳುವುದೊ ನಗುವುದೊ ನಿವೆ ಹೇಳಿ",
+     "text": "I just saw that few hours ago with a guy speedrunning yt shorts",
+     "likes": 0
+    },
+    {
+     "text": "Make with love ahh milk😭😭😭",
+     "likes": 0
+    },
+    {
+     "text": "American cocoa powder you mean mine instantly dissolves",
+     "likes": 24
+    },
+    {
+     "text": "the milk just got disintegrate",
      "likes": 0
     }
    ],
-   "thumb": "viral/thumbs/5hx5qLXpVMc.jpg"
+   "thumb": "viral/thumbs/W7wRWDtl7Tc.jpg"
   },
   {
-   "id": "lYAVsUt427g",
-   "url": "https://www.youtube.com/watch?v=lYAVsUt427g",
-   "title": "Room Heater Chalane Se Bimar Kyun Padte Hain? Science Explained!",
-   "channel": "Infinity Tales ",
-   "subscribers": 1150,
-   "published_at": "2026-12-13T04:15:38Z",
-   "seconds": 65,
+   "id": "fJ_sqosUyhM",
+   "url": "https://www.youtube.com/watch?v=fJ_sqosUyhM",
+   "title": "Can You Do This",
+   "channel": "Facts' Mine",
+   "subscribers": 19500000,
+   "published_at": "2026-12-14T12:30:37Z",
+   "seconds": 30,
    "kind": "short",
-   "views": 735533,
-   "likes": 11991,
-   "comments": 23,
-   "views_per_day": 127467,
-   "outlier": 639.6,
-   "found_by": "search: science explained funny",
+   "views": 7905108,
+   "likes": 148538,
+   "comments": 1208,
+   "views_per_day": 1457246,
+   "outlier": 0.4,
+   "found_by": "search: brain facts",
    "lang": "en"
   },
   {
-   "id": "mXMxZrbCzeQ",
-   "url": "https://www.youtube.com/watch?v=mXMxZrbCzeQ",
-   "title": "Kya Maida Sach Mein Aanton Mein Chipakta Hai?",
-   "channel": "Decode with Vvk",
-   "subscribers": 7570,
-   "published_at": "2026-12-12T13:14:18Z",
-   "seconds": 144,
+   "id": "u0kkjmB6Gdc",
+   "url": "https://www.youtube.com/watch?v=u0kkjmB6Gdc",
+   "title": "OIL vs NUTELLA #fyp #food",
+   "channel": "WOWBITE🔥",
+   "subscribers": 15400,
+   "published_at": "2026-12-16T08:12:03Z",
+   "seconds": 55,
    "kind": "short",
-   "views": 774497,
-   "likes": 30659,
-   "comments": 158,
-   "views_per_day": 121085,
-   "outlier": 102.3,
-   "found_by": "search: health myth",
+   "views": 1166107,
+   "likes": 13321,
+   "comments": 31,
+   "views_per_day": 323537,
+   "outlier": 75.7,
+   "found_by": "search: food science",
    "lang": "en"
   },
   {
-   "id": "9Y_SoX1IFAs",
-   "url": "https://www.youtube.com/watch?v=9Y_SoX1IFAs",
-   "title": "An Asteroid With More Gold Than Earth Has Ever Mined",
-   "channel": "Blocks_Explain",
-   "subscribers": 421,
-   "published_at": "2026-12-15T14:25:34Z",
-   "seconds": 93,
+   "id": "0epB5uM_E9c",
+   "url": "https://www.youtube.com/watch?v=0epB5uM_E9c",
+   "title": "🍗 Chicken Leg: 1 Second vs. 1 Hour of Cooking",
+   "channel": "Food Clash",
+   "subscribers": 2680,
+   "published_at": "2026-12-13T17:09:10Z",
+   "seconds": 68,
    "kind": "short",
-   "views": 276523,
-   "likes": 3478,
-   "comments": 148,
-   "views_per_day": 82622,
-   "outlier": 276.5,
-   "found_by": "search: science explained funny",
+   "views": 1998393,
+   "likes": 27665,
+   "comments": 44,
+   "views_per_day": 320705,
+   "outlier": 745.7,
+   "found_by": "search: food science",
    "lang": "en"
   },
   {
-   "id": "3pGJ0eW63Ew",
-   "url": "https://www.youtube.com/watch?v=3pGJ0eW63Ew",
-   "title": "Simple 3 beginner friendly exercises #fullbodyworkout #fit #motivation #fitmomsinspire #homeworkout",
-   "channel": "Yoga & Fitness with Rachna ",
-   "subscribers": 19400,
-   "published_at": "2026-12-17T11:50:35Z",
-   "seconds": 16,
+   "id": "J5goHGViBGo",
+   "url": "https://www.youtube.com/watch?v=J5goHGViBGo",
+   "title": "Banana Worms Coming Out After Applying Lemon Juice🐛😱Real or Fake?#shorts #experiment #science #viral",
+   "channel": "Deepak Experiment Lab ",
+   "subscribers": 16300,
+   "published_at": "2026-12-17T01:30:10Z",
+   "seconds": 36,
    "kind": "short",
-   "views": 171922,
-   "likes": 1550,
-   "comments": 3,
-   "views_per_day": 118203,
-   "outlier": 8.9,
-   "found_by": "search: body facts",
+   "views": 717592,
+   "likes": 2252,
+   "comments": 37,
+   "views_per_day": 248876,
+   "outlier": 44.0,
+   "found_by": "search: food science",
    "lang": "en"
   },
   {
-   "id": "TVdtSRg0oSk",
-   "url": "https://www.youtube.com/watch?v=TVdtSRg0oSk",
-   "title": "What Your Crush Does To Your Body 😳",
-   "channel": "Gut Feeling 3D",
-   "subscribers": 82,
-   "published_at": "2026-12-16T23:52:47Z",
-   "seconds": 33,
+   "id": "ywbktJQF6cI",
+   "url": "https://www.youtube.com/watch?v=ywbktJQF6cI",
+   "title": "Ice vs Fire",
+   "channel": "KoreanPov",
+   "subscribers": 1450,
+   "published_at": "2026-12-17T10:50:23Z",
+   "seconds": 31,
    "kind": "short",
-   "views": 150495,
-   "likes": 2738,
-   "comments": 42,
-   "views_per_day": 77061,
-   "outlier": 150.5,
-   "found_by": "search: body facts",
+   "views": 484207,
+   "likes": 3104,
+   "comments": 7,
+   "views_per_day": 194126,
+   "outlier": 333.9,
+   "found_by": "search: food science",
+   "lang": "en-US"
+  },
+  {
+   "id": "hjviA3hfbrw",
+   "url": "https://www.youtube.com/watch?v=hjviA3hfbrw",
+   "title": "5 Everyday Indian Cooking Science Secrets! 🥛🫓 #shorts",
+   "channel": "Instant Jugaad",
+   "subscribers": 63700,
+   "published_at": "2026-12-18T11:30:22Z",
+   "seconds": 48,
+   "kind": "short",
+   "views": 411217,
+   "likes": 2066,
+   "comments": 0,
+   "views_per_day": 280402,
+   "outlier": 6.5,
+   "found_by": "search: food science",
    "lang": "en"
   },
   {
-   "id": "7fgCaUWA8T4",
-   "url": "https://www.youtube.com/watch?v=7fgCaUWA8T4",
-   "title": "How many of these oil myths have you believed?",
-   "channel": "Eagle Eye Funds",
-   "subscribers": 94,
-   "published_at": "2026-12-16T19:22:18Z",
-   "seconds": 38,
+   "id": "XqpU8ltwhuk",
+   "url": "https://www.youtube.com/watch?v=XqpU8ltwhuk",
+   "title": "The Internet Lied to You About La Tiao",
+   "channel": "Shu Xu",
+   "subscribers": 572000,
+   "published_at": "2026-12-16T16:00:00Z",
+   "seconds": 32,
    "kind": "short",
-   "views": 115615,
-   "likes": 516,
-   "comments": 73,
-   "views_per_day": 54006,
-   "outlier": 115.6,
-   "found_by": "search: health myth",
-   "lang": "en"
+   "views": 1184611,
+   "likes": 31818,
+   "comments": 325,
+   "views_per_day": 361241,
+   "outlier": 2.1,
+   "found_by": "search: food science",
+   "lang": "en-US"
   },
   {
-   "id": "PHBk_SK5hHk",
-   "url": "https://www.youtube.com/watch?v=PHBk_SK5hHk",
-   "title": "3 powerful moves for full body fat #fullbodyworkout #liveworkout #motivation #beginnerworkout #daily",
-   "channel": "Yoga & Fitness with Rachna ",
-   "subscribers": 19400,
-   "published_at": "2026-12-13T01:31:51Z",
-   "seconds": 15,
+   "id": "6TpAQ4GyHYs",
+   "url": "https://www.youtube.com/watch?v=6TpAQ4GyHYs",
+   "title": "#sleep #sleeptime #health #awareness #doctor #facts",
+   "channel": "Dr Abdulgaffor",
+   "subscribers": 13900,
+   "published_at": "2026-12-16T15:00:05Z",
+   "seconds": 26,
    "kind": "short",
-   "views": 289422,
-   "likes": 2617,
-   "comments": 8,
-   "views_per_day": 49187,
-   "outlier": 14.9,
-   "found_by": "search: body facts",
-   "lang": "en"
-  },
-  {
-   "id": "NoVYmL80mY0",
-   "url": "https://www.youtube.com/watch?v=NoVYmL80mY0",
-   "title": "Charles Darwin Theory Explained",
-   "channel": "Zafri Stad",
-   "subscribers": 1920,
-   "published_at": "2026-12-16T12:42:26Z",
-   "seconds": 13,
-   "kind": "short",
-   "views": 101519,
-   "likes": 3436,
-   "comments": 107,
-   "views_per_day": 41977,
-   "outlier": 52.9,
-   "found_by": "search: science explained funny",
+   "views": 387610,
+   "likes": 3241,
+   "comments": 32,
+   "views_per_day": 116719,
+   "outlier": 27.9,
+   "found_by": "search: brain facts",
    "lang": "en"
   }
  ],
  "long": [
   {
-   "id": "DxL1pAtocs4",
-   "url": "https://www.youtube.com/watch?v=DxL1pAtocs4",
-   "title": "Body Facts That Will Blow Your Mind! || Fact Addict",
-   "channel": "Fact Addict",
-   "subscribers": 9540,
-   "published_at": "2026-12-12T09:24:33Z",
-   "seconds": 483,
+   "id": "h5_o0MrjjL8",
+   "url": "https://www.youtube.com/watch?v=h5_o0MrjjL8",
+   "title": "10 Things Physics Says Are Real (But One Is Not)",
+   "channel": "Sabine Hossenfelder",
+   "subscribers": 1800000,
+   "published_at": "2026-12-19T16:00:01Z",
+   "seconds": 441,
    "kind": "long",
-   "views": 264208,
-   "likes": 1045,
-   "comments": 97,
-   "views_per_day": 40301,
-   "outlier": 27.7,
-   "found_by": "search: body facts",
+   "views": 78153,
+   "likes": 3691,
+   "comments": 537,
+   "views_per_day": 279845,
+   "outlier": 0.0,
+   "found_by": "search: brain facts",
    "lang": "en",
    "top_comments": [
     {
-     "text": "Bhai tumari sari video dekhta hu pin 📌 kar do plz",
-     "likes": 10
+     "text": "Shit . . . I forgot the hydrogen 😐",
+     "likes": 184
     },
     {
-     "text": "Bro shoulder Wala nishaan mere uper bhi hai",
-     "likes": 2
-    },
-    {
-     "text": "Right handed bro 😊❤",
-     "likes": 0
-    },
-    {
-     "text": "Always fun to see body facts that sound fake but are totally real. Thanks for putting this together!",
-     "likes": 1
-    },
-    {
-     "text": "Hehe maja to ayi subscribe kar deti hu kuch neyi dekhne ke liye milegi😹💞",
-     "likes": 0
-    },
-    {
-     "text": "Bro your views 😮",
-     "likes": 0
-    },
-    {
-     "text": "I m both handed",
-     "likes": 2
-    },
-    {
-     "text": "Left handed",
-     "likes": 1
-    },
-    {
-     "text": "❤Left handed hun😢😩😪💔😓😭😭🥺🥹🥲😰☹️😧😣",
-     "likes": 2
-    },
-    {
-     "text": "Left left handed",
-     "likes": 0
-    },
-    {
-     "text": "7:09 was epic",
-     "likes": 0
-    },
-    {
-     "text": "Mushe bhi meri mamma jab pani beti hai mark mere mai bhi hai right hand",
-     "likes": 2
-    },
-    {
-     "text": "Right",
-     "likes": 2
-    },
-    {
-     "text": "Mere hath me hai ma bhi bhha hu",
-     "likes": 1
-    },
-    {
-     "text": "Right had 😢❤😊",
-     "likes": 0
-    }
-   ],
-   "thumb": "viral/thumbs/DxL1pAtocs4.jpg"
-  },
-  {
-   "id": "DU429jro7Bw",
-   "url": "https://www.youtube.com/watch?v=DU429jro7Bw",
-   "title": "Why Aliens Would Be Terrified of Your Body",
-   "channel": "BrainZap",
-   "subscribers": 4710,
-   "published_at": "2026-12-16T15:00:22Z",
-   "seconds": 531,
-   "kind": "long",
-   "views": 83007,
-   "likes": 510,
-   "comments": 56,
-   "views_per_day": 35738,
-   "outlier": 17.6,
-   "found_by": "search: body facts",
-   "lang": "en",
-   "top_comments": [
-    {
-     "text": "If these aliens were able to travel light years just to get to us, then they probably have features just as impressive, if not more.",
-     "likes": 23
-    },
-    {
-     "text": "Can't believe how underrated The Reality They Hid by Max Rosenvald is. It was never about all these conspiracies, it was about how much of reality we actually shape.",
-     "likes": 64
-    },
-    {
-     "text": "The real reason they won't contact us is because we have Nickelback music and people wearing socks with crocs",
-     "likes": 10
-    },
-    {
-     "text": "You forgot the scariest part to aliens they don't have an immune system built up against or diseases",
-     "likes": 2
-    },
-    {
-     "text": "2:43 OH MY GOD I JUST TESTED THE THROWING MOTION AND THE TV REMOTE JUST FLEW OFF MY HANDS😭 next thing i experienced was just a [POW] and a black object splitting into 4",
-     "likes": 4
-    },
-    {
-     "text": "Maybe the aliens avoid us because they dont see us. Because the universe is 90 billion light-years across, the earth has existed for 4.5 billion years so if the aliens were 4.6 billion light-years from us or farther they would see a star with a disk of gas orbiting it, a nebula, maybe nothing, even ",
+     "text": "The creepiest thing about physics is that reality already behaves in ways that sound completely impossible. Metals welding themselves together in space, ancient natural nuclear reactors and particles passing through barriers. This reminds me of a banned book called Sunt Mali by Benoku. It explores h",
      "likes": 6
     },
     {
-     "text": "might wanna tone down the meme sound affects. most of us are probably fellow nerds, not gen Alfa. good vid tho",
+     "text": "trickery, we are used to hearing the heavier elements in our body are made from stars, Sabine wording it to slide past the jury",
+     "likes": 81
+    },
+    {
+     "text": "#9 Atoms as big as bacteria.",
+     "likes": 83
+    },
+    {
+     "text": "People don't like atoms - They make up everything.",
+     "likes": 27
+    },
+    {
+     "text": "I should have known that the one that the one that seemed the most obvious was wrong.\n\nThat's still a hard pill to swallow, that there are atoms as big as bacteria or even bigger.",
+     "likes": 45
+    },
+    {
+     "text": "Fun fact: The bacteria made of these larger atoms are the size of elephants.",
      "likes": 28
     },
     {
-     "text": "*lists the most mundane things in the animal kingdom with just the throwing being semi special*\n\n\"they'd be scared of us!\"",
-     "likes": 0
+     "text": "So Carl Sagan 10% lied to me? > I am 10% Crushed!",
+     "likes": 19
     },
     {
-     "text": "Yes",
-     "likes": 0
+     "text": "I was convinced it was the breathing earth. That sounded way too shamanistic.",
+     "likes": 11
     },
     {
-     "text": "Did bro call a pepper a poison ✌🏾",
-     "likes": 0
+     "text": "9. Atoms as big as bacteria?? What atom? What element?? No. I refuse to believe it until someone tells me I'm wrong.",
+     "likes": 8
     },
     {
-     "text": "The insanity.",
-     "likes": 0
+     "text": "With the \"we are made of stardust\" I did note that it's not true that *all* of the stuff we are made of is stardust, that there is hydrogen from the big bang... but I thought that was just semantics. Atoms as large as bacteria felt to me like the more unbelievable thing, and in-fact I'd love an expl",
+     "likes": 8
     },
     {
-     "text": "Nope. I still dont think we're that threatening when it comes to creatures that are likely out there. There's probably a being that's like ys, but also stronger and smarter and just better in general.",
-     "likes": 2
+     "text": "As a child I watched Cosmos, and when Carl Sagan uttered that famous sentence, \"you are made of star dust\", I was thrilled and mesmerized. We are indeed children of the universe - parts of us made just after the big bang, parts of us through nucleosynthesis. So, in a poetic fashion, we are indeed de",
+     "likes": 6
     },
     {
-     "text": "The scariest thing about humans is something entirely different. We can look at something and then figure out 20 different ways how to use it to kill something else.\nAlso while humanity is very much divided, once existential threat comes, humans will just collectively decide that its time to switch ",
-     "likes": 2
-    },
-    {
-     "text": "Alien says. Chuck Norris was once produced. Threat level 1 000000000 trillion",
-     "likes": 1
-    },
-    {
-     "text": "Tbh. Its kinda weird bc we always seem to assume aliens are like us and conquer and prioritize militaristic weaponry. I think theres definitely a good chance they may be like us or worse but lets continue. I see many people say that our nukes would look primitive or cute, our weapons would be nothin",
-     "likes": 0
-    }
-   ],
-   "thumb": "viral/thumbs/DU429jro7Bw.jpg"
-  },
-  {
-   "id": "yRMG4mVnyBI",
-   "url": "https://www.youtube.com/watch?v=yRMG4mVnyBI",
-   "title": "10 Shocking VITAMIN D Facts You Were Never Told",
-   "channel": "Dr. Suneel Dhand ",
-   "subscribers": 818000,
-   "published_at": "2026-12-16T23:00:22Z",
-   "seconds": 628,
-   "kind": "long",
-   "views": 58963,
-   "likes": 2057,
-   "comments": 283,
-   "views_per_day": 29640,
-   "outlier": 0.1,
-   "found_by": "search: body facts",
-   "lang": "en",
-   "top_comments": [
-    {
-     "text": "Thanks for watching! Stay well\n\nOjais Vitamin D3 with K2: https://www.ojaiswellness.com/products/bone-health-capsules\n\nDr Dhand Free Newsletter Sign-Up: https://suneeldhandmd.substack.com\n\nOjais Natural Health USA: https://www.ojaiswellness.com\n\nOjais Natural Health UK/Europe: https://www.ojaiswelln",
-     "likes": 5
-    },
-    {
-     "text": "People in prison, must all be deficent !",
-     "likes": 24
-    },
-    {
-     "text": "Since I started supplementing with Vitamin D, I haven't been as sick as I used to.",
-     "likes": 82
-    },
-    {
-     "text": "So for years now, my doctor has been treating me for seasonal affective disorder but not once did he ever want to have my vitamin D level checked I had to beg him and most recently it was 29 and he said I was within the healthy parameters.",
-     "likes": 16
-    },
-    {
-     "text": "I have been taking a combo of vit D3 + vit K2 from October to April for years now, and I have not been sick with a cold/flu since!",
-     "likes": 17
-    },
-    {
-     "text": "GPs know jack about healthy levels. They are salesmen for the pharma companies. They have never had real healing knowledge since the Rockerfellers stuck their noses into medicine. Snake oil.",
-     "likes": 42
-    },
-    {
-     "text": "1:19 In that case it's probably safe to say that nano aerosol metal oxide gas sprayed into the sky probably refracts enough light to do similar things. \nYou tell by looking to where the sun is. If visible as a disk through light clouds it will have a sharp edge around its circumference, but if spray",
-     "likes": 18
-    },
-    {
-     "text": "Did you know that low vitamin D directly blocks your hormones from letting go of weight? I was taking random pills for months with zero change until a women's health group pointed me toward Synced Woman. It sorted out what to eat and which supplements actually work together for my body. Six weeks la",
-     "likes": 68
-    },
-    {
-     "text": "Older ppl have it rough!",
-     "likes": 13
-    },
-    {
-     "text": "I sit outside and eat my breakfast and lunch in the sun as much as possible all seasons…Living in Australia there is plenty of sunshine even in winter",
-     "likes": 9
-    },
-    {
-     "text": "You didn't mention the importance of taking vitamin K2 with vitamin D to assure the extra calcium generated goes to the bones vs calcifying the heart and arteries.",
-     "likes": 64
-    },
-    {
-     "text": "Always  very  helpful  information.  Thank  you doctor",
+     "text": "So.... I am not fat, I am mainly energetic.",
      "likes": 7
     },
     {
-     "text": "Great man in a drs coat. Been doing referrals to your content. You connect through your humane approach. Human to human. Blessings.",
-     "likes": 3
+     "text": "In vacuum, nobody hears you weld.",
+     "likes": 5
     },
     {
-     "text": "I live in AZ ( not south AZ) I am outside everyday..even with a cost. Also take 10K with k3 and Magnesium every day...so far its worked 4 years🙏🙏",
-     "likes": 4
-    },
-    {
-     "text": "ive watched so many of these videos and Your Body Wants to Heal by Sarah Kline was the first thing that put it all in one place for me. what to watch for and what you can actually start at home this week",
-     "likes": 117
+     "text": "*(**5:53** - Stopped Video):*  I've listened to all ten, and the way you've presented them makes them all sound real to me.  I would believe they were all real because I tend to accept what scientists and physicists present prima facie.  I don't see them as \"motivated\" to make false claims. ... Now,",
+     "likes": 12
     }
    ],
-   "thumb": "viral/thumbs/yRMG4mVnyBI.jpg"
+   "thumb": "viral/thumbs/h5_o0MrjjL8.jpg"
   },
   {
-   "id": "ABNrmqrYiaI",
-   "url": "https://www.youtube.com/watch?v=ABNrmqrYiaI",
-   "title": "STOP Doing This to Your MacBook Before It’s Too Late!",
-   "channel": "Arthur Winer",
-   "subscribers": 116000,
-   "published_at": "2026-12-14T14:23:21Z",
-   "seconds": 958,
+   "id": "-PiekwQSPKI",
+   "url": "https://www.youtube.com/watch?v=-PiekwQSPKI",
+   "title": "The Real Reason McDonald's Won't Use Robots",
+   "channel": "How To Cook That",
+   "subscribers": 4950000,
+   "published_at": "2026-12-18T11:28:32Z",
+   "seconds": 733,
    "kind": "long",
-   "views": 69762,
-   "likes": 827,
-   "comments": 24,
-   "views_per_day": 16043,
-   "outlier": 0.6,
-   "found_by": "search: health myth",
+   "views": 252464,
+   "likes": 7479,
+   "comments": 1257,
+   "views_per_day": 172001,
+   "outlier": 0.1,
+   "found_by": "search: food science",
+   "lang": "en",
+   "top_comments": [
+    {
+     "text": "Restaurants can't get enough staff? Weird. All I see is young people trying to find a job (any job) and be rejected time and time again.",
+     "likes": 521
+    },
+    {
+     "text": "0:39 Actually, when jobs that pay minimum wage are struggling to find employees, it's an indication that the cost of living is too high on that area.",
+     "likes": 205
+    },
+    {
+     "text": "Sounds like all these robots were designed by people who have never worked in a kitchen...",
+     "likes": 364
+    },
+    {
+     "text": "Companies willing to spend money on anything but paying their staff better.",
+     "likes": 1236
+    },
+    {
+     "text": "Hey, that first lady, you're telling me those robots are cheaper than just offering a higher wage? I would love to see the numbers.",
+     "likes": 364
+    },
+    {
+     "text": "“people don’t wanna work” no yall just don’t wanna pay",
+     "likes": 621
+    },
+    {
+     "text": "European Supermarkets: *get all their freezers hacked across countless locations because they're all centrally managed over a network*\nMcDonalds: \"Yeah, that sounds great, give us some of those centrally managed freezers please, we're due for a hack.\"",
+     "likes": 383
+    },
+    {
+     "text": "As someone that installs industrial robotics, robots require constant maintenance and for things to never change unless you want someone to reprogram/refit them, and they can't react to the slightest little thing going wrong.\nOne time we put in an automated forklift system that did nothing but move ",
+     "likes": 54
+    },
+    {
+     "text": "10:07 - I'm sorry Dave, I'm afraid I can't fulfill your order.",
+     "likes": 66
+    },
+    {
+     "text": "12:04 Spoilers -- It's not secure.",
+     "likes": 86
+    },
+    {
+     "text": "2:10 That's actually an AMAZING use of technology.",
+     "likes": 261
+    },
+    {
+     "text": "Love the human controlled robot concept how cool",
+     "likes": 764
+    },
+    {
+     "text": "So when there's zero jobs, do we get it for free?",
+     "likes": 27
+    },
+    {
+     "text": "As someone who struggled to find a job for nearly a year after being laid off, I get sooo mad when people say \"this generation doesn't want to work\"",
+     "likes": 212
+    },
+    {
+     "text": "\"People don't want the work the hard labor\"\nNah I don't want to legally be paid a non-living wage to get screamed at over things that had nothing to do with me - and if American, while relying on tips and all the \"I don't believe in tips\" people not tipping to \"totally support the end of tip culture",
+     "likes": 849
+    }
+   ],
+   "thumb": "viral/thumbs/-PiekwQSPKI.jpg"
+  },
+  {
+   "id": "KO6kIA5i1I0",
+   "url": "https://www.youtube.com/watch?v=KO6kIA5i1I0",
+   "title": "Why You Fall Asleep on the Couch but Can't Sleep in Your Own Bed",
+   "channel": "Midnight Mind\r\n",
+   "subscribers": 126,
+   "published_at": "2026-12-17T11:06:10Z",
+   "seconds": 781,
+   "kind": "long",
+   "views": 89167,
+   "likes": 630,
+   "comments": 33,
+   "views_per_day": 35906,
+   "outlier": 89.2,
+   "found_by": "search: sleep science",
    "lang": "en-US",
    "top_comments": [
     {
-     "text": "Tech & AI News + free AI course → https://aimaster.me/yt/macmmistakes\n\nLooking for a MacBook? You can get one at a good price through the links above 👆",
-     "likes": 0
+     "text": "My couch IS my bed",
+     "likes": 10
     },
     {
-     "text": "AI generated video and Claude-looking animations.. damn",
-     "likes": 20
+     "text": "I feel better on bed",
+     "likes": 5
     },
     {
-     "text": "5:39 nah brooooo no that fan animation..... at least u have to check what claude did for u",
-     "likes": 3
-    },
-    {
-     "text": "Is the person speaking in this video AI?",
-     "likes": 9
-    },
-    {
-     "text": "Bro did not mention flex gate at from the thumbnail. Basically on all 2016 2017 MacBook Pros the display flex cable responsible for the backlight breaks after 3000-10000 cycles",
-     "likes": 3
-    },
-    {
-     "text": "As a battery engineer... I have one small caveat for \"myth 1\".\nA Lithium ion cell voltage has a massive dip in the first 10-20% and another massive dip in the last 10-20%. That's why all the advice is to keep your device from 20-80%. The voltage drop at the beginning and end of a 100% depth of disch",
-     "likes": 21
-    },
-    {
-     "text": "As an hardware engineer Flash Storage aka NAND (not technically a SSD). But having free storage space is not a bad thing! The issue is how much churn the flash cells are getting, the more the less worn cells need to be swapped with the worn ones (wear leveling) is the issue, having more available st",
-     "likes": 0
-    },
-    {
-     "text": "Is this an AI avatar of yours Arthur?",
-     "likes": 3
-    },
-    {
-     "text": "sad thing for at least for me is that, the asshole of a administration in my country blocks repairs. even if they were paid repairs. i was ready to pay for a rapair(despite i'm having apple care plus) on my iphone and so called apple dealers had to drop my device due to my county's policies. btw, i'",
-     "likes": 1
-    },
-    {
-     "text": "Bro talks like an AI.",
+     "text": "So my best bet for sleep is watching  a rerun on TV in my recliner. Not watching a video about missing sleep in my bed. Got it.",
      "likes": 2
     },
     {
-     "text": "The script of the video is definitely AI generated. Maybe every other this is also AI. It feels distant when watching this video.",
-     "likes": 0
+     "text": "I'm more likely to fall asleep in my bed if I lie down in it during the day. At night, I sleep best in my recliner with arm rests and a fleece blanket that I can make a sort of cocoon out of. I can also fall asleep in that chair during the day as I work on my computer or watch videos.",
+     "likes": 2
     },
     {
-     "text": "Please stop using AI for videos, you're really not going to gain sustained or organic growth with it, i mean just look at this animation at 5:39, what is that fan doing?? please if you are taking youtube seriously stop taking shortcuts with AI, it doesn't look good and its just annoying to see this ",
+     "text": "If it's legal where you live, eat a gummy from a head shop, turn on a 10 hour rain and thunder video (YouTube) and drift away without effort.",
      "likes": 4
     },
     {
-     "text": "you look and sound l\nike AI. idk if you used AI to refine the video or if you used it to straight up generate you and your voice but it literally sounds and looks like AI......",
-     "likes": 1
+     "text": "You have a wonderful ability to capture people's attention and turn simple ideas into unforgettable stories. I truly hope your hard work gets the recognition it deserves.",
+     "likes": 5
     },
     {
-     "text": "Ai accent",
-     "likes": 1
-    },
-    {
-     "text": "I’ve m5 pro 14 inch…can I use UAG ARMOR CASE ??",
+     "text": "Mine is usually the couch less noise",
      "likes": 0
+    },
+    {
+     "text": "C-leap? Do you mean sleep?",
+     "likes": 6
+    },
+    {
+     "text": "I am the polar opposite to this. I can’t fall asleep anywhere except in bed.",
+     "likes": 1
+    },
+    {
+     "text": "1) Good summary: Sleep begins when attention fades. I find if I can \"unfocus\" and imagine unrelated things. Think back in school when sleeping at your desk was easy.\n2) Best: Full day of physical work results in full sleep. Phycially and mentally tired.\n3) Next best: Sound of rain while going to sle",
+     "likes": 2
+    },
+    {
+     "text": "Couch, unfortunately 😕",
+     "likes": 1
+    },
+    {
+     "text": "If I wake up to go to the bathroom I go back to sleep in minutes.\nIf I wake up for no reason I get up, watch 30 minutes of TV and then go back to bed.\nAgain I fall asleep in minutes. Bed is not where you should be awake.",
+     "likes": 0
+    },
+    {
+     "text": "I think a couch is more like a baby's crib or a secure mother's womb than a bed is. I think sleeping in a small area subconsciously makes a person feel more safe in a primitive manner!",
+     "likes": 0
+    },
+    {
+     "text": "🙏 “I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.” \nPsalm 4:8 (KJV)",
+     "likes": 15
+    },
+    {
+     "text": "Actually this usually happens to me on bed",
+     "likes": 4
     }
    ],
-   "thumb": "viral/thumbs/ABNrmqrYiaI.jpg"
+   "thumb": "viral/thumbs/KO6kIA5i1I0.jpg"
   },
   {
-   "id": "N_fd89bSNP0",
-   "url": "https://www.youtube.com/watch?v=N_fd89bSNP0",
-   "title": "I Built 10 AI Animation Skills for Claude (Get Them FREE)",
-   "channel": "Grow With Kaz",
-   "subscribers": 128000,
-   "published_at": "2026-12-13T15:19:18Z",
-   "seconds": 713,
+   "id": "_p4S7f4Um_g",
+   "url": "https://www.youtube.com/watch?v=_p4S7f4Um_g",
+   "title": "I Aged Steaks in Cheese for 1/2 YEAR and ate it!",
+   "channel": "Guga Foods",
+   "subscribers": 5960000,
+   "published_at": "2026-12-16T17:15:25Z",
+   "seconds": 660,
    "kind": "long",
-   "views": 77217,
-   "likes": 1531,
-   "comments": 100,
-   "views_per_day": 14543,
-   "outlier": 0.6,
-   "found_by": "search: animated explainer",
+   "views": 468737,
+   "likes": 6980,
+   "comments": 355,
+   "views_per_day": 145259,
+   "outlier": 0.1,
+   "found_by": "search: food science",
+   "lang": "en",
+   "top_comments": [
+    {
+     "text": "Frozen solid going in, perfect center coming out. This is the thermometer that told me when it would be done: https://combustion.inc/guga\nChris Young's full Wellington video is here: https://youtu.be/_HCcicc1mvU",
+     "likes": 19
+    },
+    {
+     "text": "Missed opportunity to eat both the cheese and onion steak at the same time or also age a steak in cheese and onion.",
+     "likes": 73
+    },
+    {
+     "text": "Guga, when the steaks look almost identical, have you ever mixed them up before serving them, like thinking the control is the experiment and the experiment is the control?",
+     "likes": 16
+    },
+    {
+     "text": "you need to do a video on the experiments that you actually use or do again because they are that good.",
+     "likes": 54
+    },
+    {
+     "text": "0:46 Cooper Sharp is THE cheese for cheesesteaks.",
+     "likes": 7
+    },
+    {
+     "text": "1:45 \"the question is....\" Followed by zero questions lmao",
+     "likes": 7
+    },
+    {
+     "text": "Thank you for bringing back the steak experiments!!",
+     "likes": 13
+    },
+    {
+     "text": "I saw the video.   I thought you used Cooper Sharp?  🤔",
+     "likes": 33
+    },
+    {
+     "text": "Bake a ham in an oven, similar what is often baked at christmas, use oven bag to keep moisture in so you get max amount of fluids and retain all umami, then take all the juice that is coming out of the ham and use it for wet aging.",
+     "likes": 1
+    },
+    {
+     "text": "Cross over with Chris Young?! Yes please",
+     "likes": 3
+    },
+    {
+     "text": "You should try packing it in cheese curds and inoculating them with the mold they use for soft cheeses. No pellicle at the end.",
+     "likes": 0
+    },
+    {
+     "text": "2:40 geez, that would've taken like 30lbs of onions",
+     "likes": 2
+    },
+    {
+     "text": "Try this again with Canadian Cheez Whiz.  It's a spread, not a dip.  The flavor is so much more complex.",
+     "likes": 2
+    },
+    {
+     "text": "Guga is back",
+     "likes": 5
+    },
+    {
+     "text": "Dry age videos are definitely my favorite lol id really like to see some of the older experiments come back but seeing if the name brand is better then the off brand lol",
+     "likes": 1
+    }
+   ],
+   "thumb": "viral/thumbs/_p4S7f4Um_g.jpg"
+  },
+  {
+   "id": "Y9BXKvJU6yQ",
+   "url": "https://www.youtube.com/watch?v=Y9BXKvJU6yQ",
+   "title": "How Many Bagels Would It Take To Kill You?",
+   "channel": "SciShow",
+   "subscribers": 8430000,
+   "published_at": "2026-12-18T18:00:37Z",
+   "seconds": 829,
+   "kind": "long",
+   "views": 142923,
+   "likes": 3100,
+   "comments": 393,
+   "views_per_day": 119549,
+   "outlier": 0.0,
+   "found_by": "search: food science",
    "lang": "en"
   },
   {
-   "id": "RpLSFfy1kHk",
-   "url": "https://www.youtube.com/watch?v=RpLSFfy1kHk",
-   "title": "The Vegan Slop Epidemic",
-   "channel": "Dr Karan",
-   "subscribers": 2240000,
-   "published_at": "2026-12-13T14:56:57Z",
-   "seconds": 685,
+   "id": "GVPSsq7uvZw",
+   "url": "https://www.youtube.com/watch?v=GVPSsq7uvZw",
+   "title": "I DNA Tested Costco’s $1.50 Hot Dog",
+   "channel": "The Visual Scientist",
+   "subscribers": 50800,
+   "published_at": "2026-12-12T23:30:27Z",
+   "seconds": 891,
    "kind": "long",
-   "views": 39492,
-   "likes": 866,
-   "comments": 248,
-   "views_per_day": 7416,
+   "views": 168033,
+   "likes": 1483,
+   "comments": 171,
+   "views_per_day": 24120,
+   "outlier": 3.3,
+   "found_by": "search: food science",
+   "lang": "en-US"
+  },
+  {
+   "id": "Y4ErNgOW6O4",
+   "url": "https://www.youtube.com/watch?v=Y4ErNgOW6O4",
+   "title": "What Really Happens When You Freeze Meat Twice",
+   "channel": "History of Simple Things",
+   "subscribers": 1060000,
+   "published_at": "2026-12-17T22:00:32Z",
+   "seconds": 482,
+   "kind": "long",
+   "views": 45318,
+   "likes": 493,
+   "comments": 13,
+   "views_per_day": 22336,
    "outlier": 0.0,
-   "found_by": "search: body facts",
-   "lang": "en-GB"
-  },
-  {
-   "id": "tDbvtRGsrp8",
-   "url": "https://www.youtube.com/watch?v=tDbvtRGsrp8",
-   "title": "He Ate 25 Eggs a Day for 15 Years - This Was His Cholesterol ",
-   "channel": "Dr. Tony Hampton - The Metabolic Health Doc",
-   "subscribers": 182000,
-   "published_at": "2026-12-12T13:00:01Z",
-   "seconds": 928,
-   "kind": "long",
-   "views": 33700,
-   "likes": 1191,
-   "comments": 227,
-   "views_per_day": 5260,
-   "outlier": 0.2,
-   "found_by": "search: health myth",
+   "found_by": "search: food science",
    "lang": "en-US"
   },
   {
-   "id": "K-GHtOQuZAY",
-   "url": "https://www.youtube.com/watch?v=K-GHtOQuZAY",
-   "title": "Google Antigravity NOW creates Full Animations and Motion Graphics",
-   "channel": "AI with Surya",
-   "subscribers": 35200,
-   "published_at": "2026-12-14T01:00:04Z",
-   "seconds": 542,
+   "id": "WM6W8_509f8",
+   "url": "https://www.youtube.com/watch?v=WM6W8_509f8",
+   "title": "What Really Happens to a Clam That Won't Open When Boiled?",
+   "channel": "Rius",
+   "subscribers": 1860,
+   "published_at": "2026-12-15T20:00:22Z",
+   "seconds": 474,
    "kind": "long",
-   "views": 19562,
-   "likes": 178,
-   "comments": 6,
-   "views_per_day": 3987,
-   "outlier": 0.6,
-   "found_by": "search: animated explainer",
-   "lang": "en-US"
+   "views": 18386,
+   "likes": 103,
+   "comments": 13,
+   "views_per_day": 4471,
+   "outlier": 9.9,
+   "found_by": "search: food science",
+   "lang": "en"
   },
   {
-   "id": "o7JXC-xAEsE",
-   "url": "https://www.youtube.com/watch?v=o7JXC-xAEsE",
-   "title": "Longevity Doctor Busts Deep Rooted Health Myths We All Believe",
-   "channel": "Dr Samatha Tulla",
-   "subscribers": 129000,
-   "published_at": "2026-12-12T05:59:58Z",
-   "seconds": 944,
+   "id": "aEhJwQPULeU",
+   "url": "https://www.youtube.com/watch?v=aEhJwQPULeU",
+   "title": "8 Hours of Sleep is a Lie | Here's what you actually Need",
+   "channel": "Self Sync",
+   "subscribers": 124000,
+   "published_at": "2026-12-18T13:00:39Z",
+   "seconds": 462,
    "kind": "long",
-   "views": 23980,
-   "likes": 286,
-   "comments": 11,
-   "views_per_day": 3580,
-   "outlier": 0.2,
-   "found_by": "search: health myth",
+   "views": 16582,
+   "likes": 329,
+   "comments": 32,
+   "views_per_day": 11812,
+   "outlier": 0.1,
+   "found_by": "search: sleep science",
    "lang": "en-IN"
   },
   {
-   "id": "xfrMzofDxP8",
-   "url": "https://www.youtube.com/watch?v=xfrMzofDxP8",
-   "title": "How to Make Animated Explainer Videos With AI in 2027 (Full Guide)",
-   "channel": "Isa does AI",
-   "subscribers": 75800,
-   "published_at": "2026-12-13T16:15:16Z",
-   "seconds": 651,
+   "id": "YKdKRgpiGwI",
+   "url": "https://www.youtube.com/watch?v=YKdKRgpiGwI",
+   "title": "Tugiye kujya turya inyama zakorewe muri laboratoire,bill gate niwe ubitangije,byemejwe naza Leta ",
+   "channel": "ROCKY ENTERTAINMENT",
+   "subscribers": 1640000,
+   "published_at": "2026-12-17T14:01:36Z",
+   "seconds": 1038,
    "kind": "long",
-   "views": 16582,
+   "views": 27363,
+   "likes": 524,
+   "comments": 66,
+   "views_per_day": 11587,
+   "outlier": 0.0,
+   "found_by": "search: food science",
+   "lang": "en"
+  },
+  {
+   "id": "8P3_byDDimE",
+   "url": "https://www.youtube.com/watch?v=8P3_byDDimE",
+   "title": "Fiber vs. Fermented Foods: What a Stanford Gut Study Found",
+   "channel": "Food Revolution Network",
+   "subscribers": 63500,
+   "published_at": "2026-12-15T15:00:23Z",
+   "seconds": 849,
+   "kind": "long",
+   "views": 33713,
    "likes": 0,
-   "comments": 11,
-   "views_per_day": 3146,
-   "outlier": 0.2,
-   "found_by": "search: animated explainer",
+   "comments": 61,
+   "views_per_day": 7803,
+   "outlier": 0.5,
+   "found_by": "search: food science",
+   "lang": "en-US"
+  },
+  {
+   "id": "8KUz2mK9itQ",
+   "url": "https://www.youtube.com/watch?v=8KUz2mK9itQ",
+   "title": "How Do Carp Find Food They Can't See? (Carp Science)",
+   "channel": "Carp Science",
+   "subscribers": 2140,
+   "published_at": "2026-12-13T22:00:05Z",
+   "seconds": 396,
+   "kind": "long",
+   "views": 13980,
+   "likes": 111,
+   "comments": 6,
+   "views_per_day": 2319,
+   "outlier": 6.5,
+   "found_by": "search: food science",
    "lang": "en"
   }
  ],
  "trending": [
   {
+   "id": "LSKR1NUtAM4",
+   "url": "https://www.youtube.com/watch?v=LSKR1NUtAM4",
+   "title": "$100 Every Second You Survive 6 Stars",
+   "channel": "MrBeast Gaming",
+   "subscribers": 63800000,
+   "published_at": "2026-12-19T17:00:04Z",
+   "seconds": 900,
+   "kind": "long",
+   "views": 2475002,
+   "likes": 93044,
+   "comments": 4444,
+   "views_per_day": 9900008,
+   "outlier": 0.0,
+   "found_by": "trending US",
+   "lang": "en",
+   "top_comments": [
+    {
+     "text": "Should I invite Hunter back for a future video?",
+     "likes": 4594
+    },
+    {
+     "text": "Dude made a BAD decision getting off the tracks.",
+     "likes": 1833
+    },
+    {
+     "text": "\"All we had to do, was follow the damn train CJ\"",
+     "likes": 808
+    },
+    {
+     "text": "The amount of times Jimmy had to explain he CAN'T go down from 6 stars and he still didn't get it lol",
+     "likes": 1363
+    },
+    {
+     "text": "Lowkey, I think I could have survived longer",
+     "likes": 683
+    },
+    {
+     "text": "\"Oh my god is that a tank?\"\nFamous last words",
+     "likes": 330
+    },
+    {
+     "text": "You can just get a 6-star wanted level, open the weapon selection menu, and sit there like that for 30 minutes.",
+     "likes": 89
+    },
+    {
+     "text": "All he had to do was get 6 six stars and then get in a building with only 1 entrance and camp it. Easy money",
+     "likes": 182
+    },
+    {
+     "text": "There is a roof on the top of a carpark in Vice City with bulletproof glass on all sides, all you have to do is keep an eye on the elevator door behind you. You can literally sit there for as long as you want. I got bored on 6 stars and just gave up.",
+     "likes": 31
+    },
+    {
+     "text": "6:46 WOW he likes it so much.. I can feel the happiness from his face",
+     "likes": 227
+    },
+    {
+     "text": "I saw someone pinned up in the gun store with 6 stars and he was able to chill in there for like an hour.",
+     "likes": 15
+    },
+    {
+     "text": "6:47 Bro did not like the peanut butter cup 😭😂",
+     "likes": 224
+    },
+    {
+     "text": "6:44 bro did not like the chocolate.. look at his face",
+     "likes": 101
+    },
+    {
+     "text": "Hunter seems like a super nice guy",
+     "likes": 76
+    },
+    {
+     "text": "MrBeast, here’s a new idea for a video: at the beginning, the participant buys equipment for the challenge (weapons, a parachute, armor). The better the equipment they have, the less they’ll be able to earn, but they’ll have a lower chance of losing everything.",
+     "likes": 10
+    }
+   ],
+   "thumb": "viral/thumbs/LSKR1NUtAM4.jpg"
+  },
+  {
    "id": "-sGBeJfB8MU",
    "url": "https://www.youtube.com/watch?v=-sGBeJfB8MU",
    "title": "I Secretly Made a Viral Game",
    "channel": "Dani",
-   "subscribers": 3660000,
+   "subscribers": 3750000,
    "published_at": "2026-12-18T15:00:05Z",
    "seconds": 2461,
    "kind": "long",
-   "views": 2732450,
-   "likes": 335949,
-   "comments": 47625,
-   "views_per_day": 8463123,
-   "outlier": 0.7,
+   "views": 7251960,
+   "likes": 566903,
+   "comments": 66278,
+   "views_per_day": 5490198,
+   "outlier": 1.9,
    "found_by": "trending US",
    "lang": "en",
    "top_comments": [
     {
      "text": "i finally remembered my password we're so back smash like now",
-     "likes": 61124
-    },
-    {
-     "text": "bro someone challenged him so he went to the mountains to train for five years",
-     "likes": 1290
+     "likes": 99669
     },
     {
      "text": "\"Secretly\"\n\nBro we all knew",
-     "likes": 60587
-    },
-    {
-     "text": ">danidev is vedinad\n>vedinad backwards is danidev",
-     "likes": 18143
-    },
-    {
-     "text": "You genuinely just helped me rediscover a part of me I forgot about from my middleschool early highschool days of coding bro thank you and its so good to see you back you were my fav yt at the time but u still the goat. Good luck with everything going forward and I look forward to watching your vide",
-     "likes": 7
-    },
-    {
-     "text": "I KNEW THAT DOOR HAD A LOCK ON IT\n\nEVERYBODY WAS TRYING TO MAKE ME THINK I WAS LOSING MY MIND",
-     "likes": 8405
-    },
-    {
-     "text": "\"Vedinad is danidev Backwards\"",
-     "likes": 708
+     "likes": 110936
     },
     {
      "text": "bro went to get milk and actually came back",
-     "likes": 45943
+     "likes": 83366
     },
     {
-     "text": "Yup dani hasn’t changed one bit",
-     "likes": 4
+     "text": "oh a new video that's coo- WAIT A MINUTE DANI??",
+     "likes": 50901
     },
     {
-     "text": "1:20 the moment those 4 words were typed/spoken, I knew that it was over!",
-     "likes": 252
-    },
-    {
-     "text": "5 years disappeared❌\n5 years editing ✅",
-     "likes": 3330
-    },
-    {
-     "text": "bro went away for 4 years just to prove a point to a random dude on the internet",
-     "likes": 182
-    },
-    {
-     "text": "38:13 bro i love you dani you genuinely the goat",
-     "likes": 2
+     "text": "You're as beautiful as the day you left",
+     "likes": 262
     },
     {
      "text": "It's crazy how vibecoding wasn't even a thing the last time Dani uploaded",
-     "likes": 27708
+     "likes": 49811
+    },
+    {
+     "text": "bro someone challenged him so he went to the mountains to train for five years",
+     "likes": 22875
+    },
+    {
+     "text": "“New Dani upload-“",
+     "likes": 27
+    },
+    {
+     "text": "5 years disappeared❌\n5 years editing ✅",
+     "likes": 14603
+    },
+    {
+     "text": "Bro disappeared for 5 years and accidentally taught me the patience of a Tibetan monk 😭🙏",
+     "likes": 45537
+    },
+    {
+     "text": "In the time between his previous and current video:\n- I learned game development\n- Created a youtube channel\n- Graduated college\n- Got a job\n- Released a game on steam",
+     "likes": 11145
+    },
+    {
+     "text": "19:24 Why did you have to make me feel so old and nostalgic with this old meme music? 🤧 Even if it was barely a second long.",
+     "likes": 17
+    },
+    {
+     "text": "I KNEW THAT DOOR HAD A LOCK ON IT\n\nEVERYBODY WAS TRYING TO MAKE ME THINK I WAS LOSING MY MIND",
+     "likes": 19691
+    },
+    {
+     "text": ">danidev is vedinad\n>vedinad backwards is danidev",
+     "likes": 22462
     },
     {
      "text": "I knew he was vedinad, my friends wouldn't believe me...",
-     "likes": 2927
+     "likes": 9560
     }
    ],
    "thumb": "viral/thumbs/-sGBeJfB8MU.jpg"
-  },
-  {
-   "id": "VPlMOXbyJ5c",
-   "url": "https://www.youtube.com/watch?v=VPlMOXbyJ5c",
-   "title": "skibidi toilet 83 (full episode)",
-   "channel": "skibidi",
-   "subscribers": 48000000,
-   "published_at": "2026-12-18T15:00:06Z",
-   "seconds": 839,
-   "kind": "long",
-   "views": 2711519,
-   "likes": 114754,
-   "comments": 17975,
-   "views_per_day": 8398596,
-   "outlier": 0.1,
-   "found_by": "trending US",
-   "lang": "en",
-   "top_comments": [
-    {
-     "text": "‏‪1:13‬‏",
-     "likes": 535
-    },
-    {
-     "text": "‏‪0:49‬‏",
-     "likes": 5018
-    },
-    {
-     "text": "Waited two weeks for just an extra scene of speakermen talking🥀",
-     "likes": 2759
-    },
-    {
-     "text": "Don’t waste your time on skibidi videos; the videos I po-st are far better than theirs. This is a fact that everyone needs to acknowledge",
-     "likes": 6428
-    },
-    {
-     "text": "I remember actually being excited for new episodes... it just doesn't feel the same anymore...",
-     "likes": 990
-    },
-    {
-     "text": "i hope this legend didn’t die",
-     "likes": 11
-    },
-    {
-     "text": "Literally everyone rn:",
-     "likes": 2760
-    },
-    {
-     "text": "Can there PLEASE be more engineer cameraman scenes? They deserve the love!",
-     "likes": 3
-    },
-    {
-     "text": "It feels like I'm watching an episode of Skibidi Toilet Multiverse, not the original series.",
-     "likes": 548
-    },
-    {
-     "text": "Someone hire this guy for making dramas instead of making real fighting cinematic videos like Skibidi Toilet. WHERE'S ALEXEYYYYYY!!?!?!?😭",
-     "likes": 3
-    },
-    {
-     "text": "Alexey:",
-     "likes": 2170
-    },
-    {
-     "text": "YOU ARE TELLING ME I WAITED SO LONG AND NOT EVEN SEING THE NEW CHARACTER???",
-     "likes": 719
-    },
-    {
-     "text": "no way i waited 2 weeks for a 40sec scene ;)",
-     "likes": 650
-    },
-    {
-     "text": "Waited 2 weeks for this just to watch speaker man talking.Alexey would’ve cooked better who agrees",
-     "likes": 639
-    },
-    {
-     "text": "Skibidi toilet EP 83(Full Episode) ❌\nSkibidi toilet EP 83 (Extra Scenes) ✅",
-     "likes": 582
-    }
-   ],
-   "thumb": "viral/thumbs/VPlMOXbyJ5c.jpg"
-  },
-  {
-   "id": "hO22ksNdfmg",
-   "url": "https://www.youtube.com/watch?v=hO22ksNdfmg",
-   "title": "FIRST CHESS UPDATE IN 2000 YEARS",
-   "channel": "GothamChess",
-   "subscribers": 9820000,
-   "published_at": "2026-12-18T18:30:15Z",
-   "seconds": 1510,
-   "kind": "long",
-   "views": 688621,
-   "likes": 25244,
-   "comments": 2616,
-   "views_per_day": 2754484,
-   "outlier": 0.1,
-   "found_by": "trending US",
-   "lang": "en-US"
-  },
-  {
-   "id": "dA7qMQp5jQg",
-   "url": "https://www.youtube.com/watch?v=dA7qMQp5jQg",
-   "title": "How the f*ck did xQc make THIS??",
-   "channel": "Asmongold TV  ",
-   "subscribers": 4790000,
-   "published_at": "2026-12-18T00:00:17Z",
-   "seconds": 2554,
-   "kind": "long",
-   "views": 1664106,
-   "likes": 40449,
-   "comments": 3217,
-   "views_per_day": 1755893,
-   "outlier": 0.3,
-   "found_by": "trending US",
-   "lang": "en"
-  },
-  {
-   "id": "n3e_q-K8FXk",
-   "url": "https://www.youtube.com/watch?v=n3e_q-K8FXk",
-   "title": "Digging a Hole Until This Server Bans Me",
-   "channel": "Yeah Jaron",
-   "subscribers": 2250000,
-   "published_at": "2026-12-18T15:00:10Z",
-   "seconds": 2200,
-   "kind": "long",
-   "views": 535250,
-   "likes": 17663,
-   "comments": 1525,
-   "views_per_day": 1658109,
-   "outlier": 0.2,
-   "found_by": "trending US",
-   "lang": "en"
-  },
-  {
-   "id": "bScdGqqfHuM",
-   "url": "https://www.youtube.com/watch?v=bScdGqqfHuM",
-   "title": "Using //GOOGLE to Cheat in a Build Competition! (Minecraft)",
-   "channel": "Cash",
-   "subscribers": 11900000,
-   "published_at": "2026-12-18T15:00:04Z",
-   "seconds": 1092,
-   "kind": "long",
-   "views": 308823,
-   "likes": 2817,
-   "comments": 494,
-   "views_per_day": 956473,
-   "outlier": 0.0,
-   "found_by": "trending US",
-   "lang": "en-US"
-  },
-  {
-   "id": "c2_MzBFsjrs",
-   "url": "https://www.youtube.com/watch?v=c2_MzBFsjrs",
-   "title": "Can 1 Champion beat 4 Silvers?",
-   "channel": "Jynxzi",
-   "subscribers": 7320000,
-   "published_at": "2026-12-17T22:01:22Z",
-   "seconds": 2609,
-   "kind": "long",
-   "views": 969870,
-   "likes": 14740,
-   "comments": 1175,
-   "views_per_day": 941340,
-   "outlier": 0.1,
-   "found_by": "trending US",
-   "lang": "en"
-  },
-  {
-   "id": "W_C7UJoYPGU",
-   "url": "https://www.youtube.com/watch?v=W_C7UJoYPGU",
-   "title": "FINAL LIFE: End of an era",
-   "channel": "Mumbo Jumbo",
-   "subscribers": 9790000,
-   "published_at": "2026-12-18T18:15:05Z",
-   "seconds": 3164,
-   "kind": "long",
-   "views": 158803,
-   "likes": 13578,
-   "comments": 1046,
-   "views_per_day": 635212,
-   "outlier": 0.0,
-   "found_by": "trending US",
-   "lang": "en"
-  },
-  {
-   "id": "S8uSxARUZd8",
-   "url": "https://www.youtube.com/watch?v=S8uSxARUZd8",
-   "title": "We Played Beerio Kart... It Got Out Of Hand.",
-   "channel": "Joe Bart Games",
-   "subscribers": 2950000,
-   "published_at": "2026-12-18T16:32:25Z",
-   "seconds": 3464,
-   "kind": "long",
-   "views": 125210,
-   "likes": 3257,
-   "comments": 191,
-   "views_per_day": 483913,
-   "outlier": 0.0,
-   "found_by": "trending US",
-   "lang": "en-US"
   },
   {
    "id": "9wOPdhsRvsA",
@@ -1178,13 +1073,132 @@
    "published_at": "2026-12-18T20:32:15Z",
    "seconds": 1778,
    "kind": "long",
-   "views": 85698,
-   "likes": 3579,
-   "comments": 828,
-   "views_per_day": 342792,
+   "views": 1701375,
+   "likes": 23098,
+   "comments": 3217,
+   "views_per_day": 1560578,
+   "outlier": 0.1,
+   "found_by": "trending US",
+   "lang": "en-US"
+  },
+  {
+   "id": "9Nb3hEiIxv4",
+   "url": "https://www.youtube.com/watch?v=9Nb3hEiIxv4",
+   "title": "New DELETED SCENE In Avengers Doomsday Revealed - Doctor Doom Footage",
+   "channel": "Annoyed Superhero",
+   "subscribers": 3150,
+   "published_at": "2026-12-19T00:22:01Z",
+   "seconds": 629,
+   "kind": "long",
+   "views": 226344,
+   "likes": 2256,
+   "comments": 131,
+   "views_per_day": 243208,
+   "outlier": 71.9,
+   "found_by": "trending US",
+   "lang": "en"
+  },
+  {
+   "id": "8CWpWp3orwk",
+   "url": "https://www.youtube.com/watch?v=8CWpWp3orwk",
+   "title": "We Survived The GRINCH in GTA 5...",
+   "channel": "TechyCrew",
+   "subscribers": 1430000,
+   "published_at": "2026-12-19T14:00:35Z",
+   "seconds": 779,
+   "kind": "long",
+   "views": 320972,
+   "likes": 4712,
+   "comments": 594,
+   "views_per_day": 886144,
+   "outlier": 0.2,
+   "found_by": "trending US",
+   "lang": "en"
+  },
+  {
+   "id": "PtEJk_6Jgtc",
+   "url": "https://www.youtube.com/watch?v=PtEJk_6Jgtc",
+   "title": "Kidnapped by SONIC GIRLS in Minecraft..",
+   "channel": "Cash",
+   "subscribers": 11900000,
+   "published_at": "2026-12-19T15:00:04Z",
+   "seconds": 1072,
+   "kind": "long",
+   "views": 243563,
+   "likes": 3026,
+   "comments": 513,
+   "views_per_day": 758990,
    "outlier": 0.0,
    "found_by": "trending US",
    "lang": "en-US"
+  },
+  {
+   "id": "jZwh7Nx7RHg",
+   "url": "https://www.youtube.com/watch?v=jZwh7Nx7RHg",
+   "title": "I Entered a Pokemon TCG Tournament",
+   "channel": "WolfeyVGC",
+   "subscribers": 2410000,
+   "published_at": "2026-12-19T16:00:23Z",
+   "seconds": 2671,
+   "kind": "long",
+   "views": 208722,
+   "likes": 23353,
+   "comments": 1365,
+   "views_per_day": 748061,
+   "outlier": 0.1,
+   "found_by": "trending US",
+   "lang": "en"
+  },
+  {
+   "id": "rz6hh5HxQjs",
+   "url": "https://www.youtube.com/watch?v=rz6hh5HxQjs",
+   "title": "Poor vs RICH vs HACKER One Block Battle...",
+   "channel": "TechyCraft",
+   "subscribers": 1410000,
+   "published_at": "2026-12-19T13:00:38Z",
+   "seconds": 766,
+   "kind": "long",
+   "views": 286065,
+   "likes": 3789,
+   "comments": 341,
+   "views_per_day": 708356,
+   "outlier": 0.2,
+   "found_by": "trending US",
+   "lang": "en"
+  },
+  {
+   "id": "sYX7XPBrF_8",
+   "url": "https://www.youtube.com/watch?v=sYX7XPBrF_8",
+   "title": "I DRANK ALL the WATER in the OCEAN in Minecraft!",
+   "channel": "PrestonPlayz",
+   "subscribers": 18000000,
+   "published_at": "2026-12-19T15:15:18Z",
+   "seconds": 1401,
+   "kind": "long",
+   "views": 198185,
+   "likes": 3531,
+   "comments": 191,
+   "views_per_day": 638636,
+   "outlier": 0.0,
+   "found_by": "trending US",
+   "lang": "en"
+  },
+  {
+   "id": "KEQEx-SStyg",
+   "url": "https://www.youtube.com/watch?v=KEQEx-SStyg",
+   "title": "This Game Was A Trash Experience...",
+   "channel": "SMii7Y",
+   "subscribers": 9170000,
+   "published_at": "2026-12-19T20:13:04Z",
+   "seconds": 1698,
+   "kind": "long",
+   "views": 137592,
+   "likes": 20556,
+   "comments": 1233,
+   "views_per_day": 550368,
+   "outlier": 0.0,
+   "found_by": "trending US",
+   "lang": "en"
   }
  ]
 }
