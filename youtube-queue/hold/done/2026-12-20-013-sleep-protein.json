@@ -1,0 +1,24 @@
+{
+  "id": "vOYh4HITccM",
+  "why": "ミーム追加・字幕かぶり修正の版（-v2）に差し替えるため、古い予約を止める",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-20T00:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-19T09:57:56Z"
+}
