@@ -76,12 +76,33 @@ def get(tok, path, **params):
     return http("GET", f"{API}/{path}?" + urllib.parse.urlencode(params), headers={"Authorization": f"Bearer {tok}"})
 
 
-def upload(tok, path, snippet, status):
+def clean_loc(loc):
+    """多言語のタイトル・説明文（2026-12-19〜 全世界向け）。{"ja": {"title","description"}, ...} を YouTube の上限に合わせる"""
+    out = {}
+    for lang, v in (loc or {}).items():
+        if lang == "en" or not isinstance(v, dict) or not v.get("title"):
+            continue
+        out[lang] = {"title": v["title"][:100], "description": v.get("description", "")[:5000]}
+    return out
+
+
+def upload(tok, path, snippet, status, loc=None):
     size = os.path.getsize(path)
-    meta = json.dumps({"snippet": snippet, "status": status}).encode()
-    r = http("POST", UPLOAD + "?uploadType=resumable&part=snippet,status", meta,
+    body = {"snippet": snippet, "status": status}
+    parts = "snippet,status"
+    if loc:
+        body["localizations"] = loc
+        parts += ",localizations"
+    meta = json.dumps(body).encode()
+    try:
+        r = http("POST", UPLOAD + f"?uploadType=resumable&part={parts}", meta,
              {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
               "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}, raw=True)
+    except SystemExit as e:   # 多言語の部分で断られたら、英語だけで上げ直す（動画そのものは必ず上げる）
+        if not loc:
+            raise
+        print(f"多言語のタイトルで断られたので、英語だけで上げます: {str(e)[:200]}")
+        return upload(tok, path, snippet, status)
     where = r.headers["Location"]
     with open(path, "rb") as f:
         return http("PUT", where, f.read(), {"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
@@ -124,10 +145,11 @@ def cmd_upload(tok):
         status = {"privacyStatus": "private", "publishAt": when.strftime("%Y-%m-%dT%H:%M:%SZ"),
                   "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,   # 読み上げの声はAIなので申告する
                   "embeddable": True, "license": "youtube"}
-        v = upload(tok, video, snippet, status)
+        loc = clean_loc(q.get("localizations"))
+        v = upload(tok, video, snippet, status, loc)
         rec = {"id": v["id"], "url": f"https://www.youtube.com/watch?v={v['id']}",
                "publish_at": status["publishAt"], "uploaded_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-               "status": v.get("status", {})}
+               "status": v.get("status", {}), "languages": sorted(v.get("localizations", {}))}
         if q.get("thumbnail"):
             rec["thumbnail"] = set_thumbnail(tok, v["id"], os.path.join(ROOT, q["thumbnail"]))
             print(f"{name}: サムネイル {rec['thumbnail']}")
