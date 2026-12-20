@@ -383,7 +383,7 @@ def cmd_check():
         for line in log:
             print("  ", line)
         try:
-            print("Facebook ページ:", fb_page(tok).get("name"), "（コメントの返信に使う）")
+            print("Facebook ページ:", fb_page(tok).get("name"), "（リールの投稿とコメントの返信に使う）")
         except NotReady as e:
             print("Facebook ページ:", e)
     else:
