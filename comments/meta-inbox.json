@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-20T06:00:16Z",
+ "updated_at": "2026-12-20T23:18:44Z",
  "notes": {
-  "instagram": "見たコメント 0 件・まだ返信していない 0 件",
-  "threads": "見たコメント 0 件・まだ返信していない 0 件",
-  "facebook": "見たコメント 0 件・まだ返信していない 0 件"
+  "instagram": "読めなかった: この鍵から Instagram のアカウントが見つかりません。graph.instagram.com では使えない鍵: 400: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AEK_o075K",
+  "threads": "読めなかった: 400: {\"error\":{\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AybHX6aNg_1O1PtPjCtcOiw\"}}",
+  "facebook": "Facebook ページを読めない（鍵にページの権限がまだない）: 400: {\"error\":{\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\""
  },
  "pending": []
 }
