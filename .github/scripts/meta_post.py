@@ -1,6 +1,11 @@
 """Instagram と Threads に、Meta の無料の公式API で直接出す。GitHub Actions（.github/workflows/meta.yml）が動かす。
 Buffer の無料枠（3つ）を空けて Pinterest を入れるため（2026-12-17 かいとさん「インスタ、スレッズも同様にできるはず」）。
-Facebook ページは要らない（Instagram は「Instagram ログイン方式」、Threads は Threads の API）。
+Facebook ページは要らない（Threads は Threads の API）。
+Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
+  - 前の「Instagram ログイン方式」の鍵（60日。graph.instagram.com で使う。毎週のばす）
+  - 新しい「Unified login」のシステムユーザーの鍵（期限なし。graph.facebook.com で使う。のばさない）。
+    2026年10〜11月ごろから、新しいアプリではこちらしか選べない。Instagram はビジネスポートフォリオ
+    LevelUp Lifts に入れてあり、そこから @levelupliftsrpg のIDを自動で探す
 
   python3 .github/scripts/meta_post.py post      # meta-queue/*.json のうち、時刻が来たものを出す（15分ごと）
   python3 .github/scripts/meta_post.py check     # 鍵が正しいか、どのアカウントかを表示するだけ（何も出さない）
@@ -42,6 +47,8 @@ PAGES = f"https://{OWNER}.github.io/{NAME}/"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 IG = "https://graph.instagram.com"
 IG_V = IG + "/v24.0"
+FB_V = "https://graph.facebook.com/v24.0"
+IG_USERNAME = "levelupliftsrpg"   # Unified login の鍵で、ポートフォリオの中から選ぶアカウント
 TH = "https://graph.threads.net"
 TH_V = TH + "/v1.0"
 LATE = dt.timedelta(hours=6)    # 予定から6時間以上おくれたら出さない（夜中に朝の投稿が出るのを防ぐ）
@@ -143,13 +150,65 @@ def permalink(url, tok):
 
 
 # ---------- Instagram ----------
-def ig_me(tok):
-    return http("GET", IG_V + "/me", {"fields": "user_id,username,account_type", "access_token": tok})
+_IG = {}
+
+
+def fb_find_ig(tok, log=None):
+    """Unified login（graph.facebook.com）の鍵で見える Instagram を全部探す → {id: username}"""
+    found = {}
+    note = log if log is not None else []
+
+    def get(path, params):
+        try:
+            return http("GET", f"{FB_V}/{path}", dict(params, access_token=tok))
+        except ApiError as e:
+            note.append(f"{path}: {str(e)[:160]}")
+            return {}
+
+    def add(items, where):
+        for a in items or []:
+            if a and a.get("id") and a["id"] not in found:
+                found[a["id"]] = a.get("username")
+                note.append(f"{where} で見つけた: @{a.get('username')}")
+
+    me = get("me", {"fields": "id,name"})
+    biz = [b["id"] for b in get("me/businesses", {"fields": "id,name"}).get("data", [])]
+    for b in biz:
+        for edge in ("owned_instagram_accounts", "instagram_accounts", "client_instagram_accounts"):
+            add(get(f"{b}/{edge}", {"fields": "id,username"}).get("data"), edge)
+    if me.get("id"):
+        add(get(f"{me['id']}/assigned_instagram_accounts", {"fields": "id,username"}).get("data"),
+            "assigned_instagram_accounts")
+    for pg in get("me/accounts", {"fields": "instagram_business_account{id,username}"}).get("data", []):
+        add([pg.get("instagram_business_account")], "Facebookページ")
+    return found
+
+
+def ig_api(tok, log=None):
+    """鍵に合う窓口と Instagram のID → {"base", "uid", "username", "kind"}。kind は instagram（60日）か facebook（期限なし）"""
+    if tok in _IG:
+        return _IG[tok]
+    note = log if log is not None else []
+    try:
+        me = http("GET", IG_V + "/me", {"fields": "user_id,username,account_type", "access_token": tok})
+        _IG[tok] = {"base": IG_V, "uid": me["user_id"], "username": me.get("username"),
+                    "type": me.get("account_type"), "kind": "instagram"}
+        return _IG[tok]
+    except ApiError as e:
+        note.append(f"graph.instagram.com では使えない鍵: {str(e)[:160]}")
+    found = fb_find_ig(tok, note)
+    pick = [i for i, u in found.items() if (u or "").lower() == IG_USERNAME] or list(found)
+    if not pick:
+        raise ApiError("この鍵から Instagram のアカウントが見つかりません。" + " ／ ".join(note))
+    uid = pick[0]
+    _IG[tok] = {"base": FB_V, "uid": uid, "username": found[uid], "type": "Unified login", "kind": "facebook"}
+    return _IG[tok]
 
 
 def ig_wait(tok, cid, tries=60):
+    base = ig_api(tok)["base"]
     for _ in range(tries):
-        st = http("GET", f"{IG_V}/{cid}", {"fields": "status_code,status", "access_token": tok})
+        st = http("GET", f"{base}/{cid}", {"fields": "status_code,status", "access_token": tok})
         code = st.get("status_code")
         if code == "FINISHED":
             return
@@ -161,27 +220,28 @@ def ig_wait(tok, cid, tries=60):
 
 def ig_post(q):
     tok = need("IG_TOKEN")
-    uid = ig_me(tok)["user_id"]
+    api = ig_api(tok)
+    base, uid = api["base"], api["uid"]   # 鍵に合う窓口（graph.instagram.com か graph.facebook.com）
     if q["kind"] == "reel":
-        cid = http("POST", f"{IG_V}/{uid}/media", {
+        cid = http("POST", f"{base}/{uid}/media", {
             "media_type": "REELS", "video_url": public_url(q["video"]), "caption": q["caption"][:2200],
             "share_to_feed": "true", "access_token": tok})["id"]
         ig_wait(tok, cid)
     elif q["kind"] == "carousel":
         kids = []
         for img in q["images"][:10]:                 # Instagram のカルーセルは10枚まで
-            kid = http("POST", f"{IG_V}/{uid}/media", {
+            kid = http("POST", f"{base}/{uid}/media", {
                 "image_url": public_url(img), "is_carousel_item": "true", "access_token": tok})["id"]
             ig_wait(tok, kid)
             kids.append(kid)
-        cid = http("POST", f"{IG_V}/{uid}/media", {
+        cid = http("POST", f"{base}/{uid}/media", {
             "media_type": "CAROUSEL", "children": ",".join(kids), "caption": q["caption"][:2200],
             "access_token": tok})["id"]
         ig_wait(tok, cid)
     else:
         raise ApiError(f"知らない種類: {q['kind']}")
-    pub = http("POST", f"{IG_V}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
-    return {"id": pub["id"], "url": permalink(f"{IG_V}/{pub['id']}", tok)}
+    pub = http("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
+    return {"id": pub["id"], "url": permalink(f"{base}/{pub['id']}", tok)}
 
 
 # ---------- Threads ----------
@@ -254,12 +314,22 @@ def cmd_post():
 def cmd_check():
     ok = True
     if os.environ.get("IG_TOKEN"):
+        tok = os.environ["IG_TOKEN"]
+        log = []
         try:
-            me = ig_me(os.environ["IG_TOKEN"])
-            print("Instagram:", me.get("username"), "/", me.get("account_type"))
+            me = ig_api(tok, log)
+            print("Instagram:", "@" + str(me["username"]), "/", me["type"], "/ 窓口", me["base"].split("/")[2])
+            if me["kind"] == "facebook":
+                try:
+                    perms = http("GET", FB_V + "/me/permissions", {"access_token": tok}).get("data", [])
+                    print("Instagram の権限:", ", ".join(p["permission"] for p in perms if p.get("status") == "granted"))
+                except ApiError as e:
+                    print("権限の一覧は読めませんでした:", str(e)[:160])
         except ApiError as e:
             print("Instagram の鍵がだめです:", e)
             ok = False
+        for line in log:
+            print("  ", line)
     else:
         print("Instagram: IG_TOKEN がまだ入っていません")
     if os.environ.get("THREADS_TOKEN"):
@@ -304,6 +374,13 @@ def cmd_refresh():
         tok = os.environ.get(name)
         if not tok:
             continue
+        if name == "IG_TOKEN":
+            try:
+                if ig_api(tok)["kind"] == "facebook":
+                    print("IG_TOKEN: Unified login の期限のない鍵なので、のばさなくてよい")
+                    continue
+            except ApiError:
+                pass
         try:
             r = http("GET", url, {"grant_type": grant, "access_token": tok})
         except ApiError as e:
@@ -330,7 +407,8 @@ def cmd_stats():
         try:
             if r["platform"] == "instagram":
                 metrics = "views,reach,likes,comments,saved,shares" if r["kind"] == "reel" else "reach,likes,comments,saved,shares"
-                data = http("GET", f"{IG_V}/{r['id']}/insights", {"metric": metrics, "access_token": need("IG_TOKEN")})
+                base = ig_api(need("IG_TOKEN"))["base"]
+                data = http("GET", f"{base}/{r['id']}/insights", {"metric": metrics, "access_token": need("IG_TOKEN")})
             else:
                 data = http("GET", f"{TH_V}/{r['id']}/insights",
                             {"metric": "views,likes,replies,reposts,quotes,shares", "access_token": need("THREADS_TOKEN")})
