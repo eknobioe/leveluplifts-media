@@ -19,7 +19,8 @@ Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
 コメントの返信（2026-12-20〜。YouTube の comments/ と同じ形）：
   毎朝 comments/meta-inbox.json に {"pending": [{"platform", "id", "post_url", "author", "text", ...}]} を書く
   → 毎日の自動タスク（Claude）が返信を comments/meta-replies/YYYY-MM-DD.json に
-    {"replies": [{"platform": "instagram"|"threads", "comment_id": "...", "text": "..."}]} で書いて push
+    {"replies": [{"platform": "instagram"|"threads"|"facebook", "comment_id": "...", "text": "..."}]}
+  Facebook（2026-12-20〜）：投稿は Buffer。コメントは IG_TOKEN（システムユーザーの鍵）に割り当てたページの鍵で読んで返す で書いて push
   → reply が出して、結果を comments/meta-replies/done/ に残す。空・500字超・リンク入りは出さない。
 
 鍵（IG_TOKEN・THREADS_TOKEN・THREADS_APP_SECRET・META_PAT）は GitHub の Secrets にだけある。ここやログには出さない。
@@ -343,6 +344,10 @@ def cmd_check():
             ok = False
         for line in log:
             print("  ", line)
+        try:
+            print("Facebook ページ:", fb_page(tok).get("name"), "（コメントの返信に使う）")
+        except NotReady as e:
+            print("Facebook ページ:", e)
     else:
         print("Instagram: IG_TOKEN がまだ入っていません")
     if os.environ.get("THREADS_TOKEN"):
@@ -494,10 +499,69 @@ def th_comments(tok, done_ids):
     return out, seen
 
 
+class NotReady(Exception):
+    pass
+
+
+_FB = {}
+
+
+def fb_page(tok):
+    """システムユーザーの鍵に割り当てた Facebook ページ（LevelUp Lifts）と、そのページの鍵"""
+    if "page" not in _FB:
+        try:
+            pages = http("GET", FB_V + "/me/accounts", {"fields": "id,name,access_token", "limit": 50,
+                                                        "access_token": tok}).get("data", [])
+        except ApiError as e:
+            raise NotReady("Facebook ページを読めない（鍵にページの権限がまだない）: " + str(e)[:120])
+        pages = [p for p in pages if p.get("access_token")]
+        if not pages:
+            raise NotReady("Facebook ページがまだ鍵に割り当てられていない")
+        pick = [p for p in pages if "levelup" in p.get("name", "").lower().replace(" ", "")] or pages
+        _FB["page"] = pick[0]
+    return _FB["page"]
+
+
+def fb_comments(tok, done_ids):
+    """Facebook ページの最近の投稿・リールについた、まだページが返信していないコメント（名前は公開の受け箱に書かない）"""
+    page = fb_page(tok)
+    pid, ptok = page["id"], page["access_token"]
+    posts = {}
+    for edge, fields in (("feed", "id,permalink_url,message"), ("video_reels", "id,permalink_url,description")):
+        try:
+            for p in http("GET", f"{FB_V}/{pid}/{edge}", {"fields": fields, "limit": 25, "access_token": ptok}).get("data", []):
+                posts.setdefault(p["id"], p)
+        except ApiError:
+            pass
+    out, seen = [], 0
+    for post_id, p in posts.items():
+        try:
+            cs = http("GET", f"{FB_V}/{post_id}/comments",
+                      {"fields": "id,message,from{id},created_time,like_count,comments{from{id}}", "filter": "toplevel",
+                       "limit": 50, "access_token": ptok}).get("data", [])
+        except ApiError:
+            continue
+        for c in cs:
+            seen += 1
+            if (c.get("from") or {}).get("id") == pid or c["id"] in done_ids:
+                continue
+            if any((r.get("from") or {}).get("id") == pid for r in (c.get("comments") or {}).get("data", [])):
+                continue
+            permalink_url = p.get("permalink_url", "")
+            if permalink_url.startswith("/"):
+                permalink_url = "https://www.facebook.com" + permalink_url
+            out.append({"platform": "facebook", "id": c["id"], "post_id": post_id, "post_url": permalink_url,
+                        "post_caption": (p.get("message") or p.get("description") or "")[:80], "author": "",
+                        "text": (c.get("message") or "")[:1500], "likes": c.get("like_count", 0),
+                        "published_at": c.get("created_time", "")})
+    return out, seen
+
+
 def cmd_comments():
     done_ids = _done_comment_ids()
     pending, notes, bad = [], {}, False
-    for name, env, fn in (("instagram", "IG_TOKEN", ig_comments), ("threads", "THREADS_TOKEN", th_comments)):
+    for name, env, fn in (("instagram", "IG_TOKEN", ig_comments), ("threads", "THREADS_TOKEN", th_comments),
+                          ("facebook", "IG_TOKEN", fb_comments)):
         if not os.environ.get(env):
             notes[name] = "鍵がまだない"
             continue
@@ -505,6 +569,8 @@ def cmd_comments():
             got, seen = fn(os.environ[env], done_ids)
             pending += got
             notes[name] = f"見たコメント {seen} 件・まだ返信していない {len(got)} 件"
+        except NotReady as e:
+            notes[name] = str(e)[:200]
         except ApiError as e:
             notes[name] = "読めなかった: " + str(e)[:200]
             bad = True
@@ -529,6 +595,11 @@ def th_reply(cid, text):
     return http("POST", f"{TH_V}/me/threads_publish", {"creation_id": c, "access_token": tok})["id"]
 
 
+def fb_reply(cid, text):
+    page = fb_page(need("IG_TOKEN"))
+    return http("POST", f"{FB_V}/{cid}/comments", {"message": text, "access_token": page["access_token"]}).get("id")
+
+
 def cmd_reply():
     os.makedirs(os.path.join(META_REPLIES, "done"), exist_ok=True)
     bad, sent = False, 0
@@ -542,17 +613,17 @@ def cmd_reply():
             plat, cid = item.get("platform", ""), item.get("comment_id", "")
             text = (item.get("text") or "").strip()
             row = {"platform": plat, "comment_id": cid}
-            if plat not in ("instagram", "threads") or not cid or not text or len(text) > 500 or "http" in text.lower():
+            if plat not in ("instagram", "threads", "facebook") or not cid or not text or len(text) > 500 or "http" in text.lower():
                 results.append(dict(row, status="skipped: 空・長すぎ・リンク入り・知らないSNSは出さない"))
                 continue
             if sent >= MAX_REPLIES:
                 results.append(dict(row, status="skipped: 1回の上限"))
                 continue
             try:
-                rid = ig_reply(cid, text) if plat == "instagram" else th_reply(cid, text)
+                rid = {"instagram": ig_reply, "threads": th_reply, "facebook": fb_reply}[plat](cid, text)
                 results.append(dict(row, status="ok", reply_id=rid))
                 sent += 1
-            except (ApiError, SystemExit) as e:
+            except (ApiError, SystemExit, NotReady) as e:
                 results.append(dict(row, status="failed: " + str(e)[:300]))
                 bad = True
         json.dump({"done_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "results": results},
