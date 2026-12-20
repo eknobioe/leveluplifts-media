@@ -12,6 +12,15 @@ Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
   python3 .github/scripts/meta_post.py setup     # 最初の1回：Threads の短い鍵を長い鍵（60日）に替えて保存する
   python3 .github/scripts/meta_post.py refresh   # 鍵の期限（60日）をのばして保存する（毎週）
   python3 .github/scripts/meta_post.py stats     # 出したものの数字を meta-stats.json に書く（毎朝）
+  python3 .github/scripts/meta_post.py comments  # まだ返信していないコメントを comments/meta-inbox.json に書く（毎朝）
+  python3 .github/scripts/meta_post.py morning   # stats と comments を続けて（毎朝 7:41 日本時間）
+  python3 .github/scripts/meta_post.py reply     # comments/meta-replies/*.json の返信を出す（push で動く）
+
+コメントの返信（2026-12-20〜。YouTube の comments/ と同じ形）：
+  毎朝 comments/meta-inbox.json に {"pending": [{"platform", "id", "post_url", "author", "text", ...}]} を書く
+  → 毎日の自動タスク（Claude）が返信を comments/meta-replies/YYYY-MM-DD.json に
+    {"replies": [{"platform": "instagram"|"threads", "comment_id": "...", "text": "..."}]} で書いて push
+  → reply が出して、結果を comments/meta-replies/done/ に残す。空・500字超・リンク入りは出さない。
 
 鍵（IG_TOKEN・THREADS_TOKEN・THREADS_APP_SECRET・META_PAT）は GitHub の Secrets にだけある。ここやログには出さない。
 META_PAT は「このリポジトリの Secrets を書きかえてよい」だけの GitHub の鍵で、のばした鍵を保存するのに使う。
@@ -41,6 +50,10 @@ import urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 QUEUE = os.path.join(ROOT, "meta-queue")
 STATS = os.path.join(ROOT, "meta-stats.json")
+COMMENTS = os.path.join(ROOT, "comments")
+META_INBOX = os.path.join(COMMENTS, "meta-inbox.json")       # まだ返信していない Instagram・Threads のコメント
+META_REPLIES = os.path.join(COMMENTS, "meta-replies")       # Claude が書いた返信（YYYY-MM-DD.json）
+MAX_REPLIES = 20                                            # 1回に出す返信の上限
 REPO = os.environ.get("GITHUB_REPOSITORY", "eknobioe/leveluplifts-media")
 OWNER, NAME = REPO.split("/")
 PAGES = f"https://{OWNER}.github.io/{NAME}/"
@@ -302,7 +315,7 @@ def cmd_post():
             else:
                 try:
                     rec.update(ig_post(q) if q["platform"] == "instagram" else th_post(q))
-                except ApiError as e:
+                except (ApiError, SystemExit) as e:
                     print(f"{name}: 出せませんでした（次の回でもう一度ためします）: {e}")
                     bad = True
                     continue
@@ -423,9 +436,142 @@ def cmd_stats():
     return 0
 
 
+# ---------- コメント（集める・返信する） ----------
+def _done_comment_ids():
+    ids = set()
+    for p in glob.glob(os.path.join(META_REPLIES, "done", "*.json")):
+        for r in json.load(open(p, encoding="utf-8")).get("results", []):
+            if r.get("status") == "ok":
+                ids.add(r.get("comment_id"))
+    return ids
+
+
+def ig_comments(tok, done_ids):
+    """最近の25件の投稿についた、まだ自分が返信していないコメント"""
+    api = ig_api(tok)
+    base, uid, me = api["base"], api["uid"], (api.get("username") or IG_USERNAME)
+    media = http("GET", f"{base}/{uid}/media",
+                 {"fields": "id,caption,permalink,timestamp,comments_count", "limit": 25, "access_token": tok})
+    out, seen = [], 0
+    for m in media.get("data", []):
+        if not m.get("comments_count"):
+            continue
+        cs = http("GET", f"{base}/{m['id']}/comments",
+                  {"fields": "id,text,username,timestamp,like_count,replies{username}", "limit": 50, "access_token": tok})
+        for c in cs.get("data", []):
+            seen += 1
+            if c.get("username") == me or c["id"] in done_ids:
+                continue
+            if any(r.get("username") == me for r in (c.get("replies") or {}).get("data", [])):
+                continue
+            out.append({"platform": "instagram", "id": c["id"], "post_id": m["id"], "post_url": m.get("permalink", ""),
+                        "post_caption": (m.get("caption") or "")[:80], "author": c.get("username", ""),
+                        "text": (c.get("text") or "")[:1500], "likes": c.get("like_count", 0),
+                        "published_at": c.get("timestamp", "")})
+    return out, seen
+
+
+def th_comments(tok, done_ids):
+    """最近の25件の投稿への返信と、自分の返信への返信のうち、まだ自分が返していないもの"""
+    me = th_me(tok).get("username")
+    posts = http("GET", f"{TH_V}/me/threads", {"fields": "id,text,permalink,timestamp", "limit": 25, "access_token": tok})
+    out, seen = [], 0
+    for p in posts.get("data", []):
+        conv = http("GET", f"{TH_V}/{p['id']}/conversation",
+                    {"fields": "id,text,username,timestamp,replied_to", "reverse": "false", "access_token": tok}).get("data", [])
+        mine = {c["id"] for c in conv if c.get("username") == me}
+        answered = {(c.get("replied_to") or {}).get("id") for c in conv if c.get("username") == me}
+        for c in conv:
+            parent = (c.get("replied_to") or {}).get("id")
+            if c.get("username") == me or parent not in ({p["id"]} | mine):
+                continue
+            seen += 1
+            if c["id"] in answered or c["id"] in done_ids:
+                continue
+            out.append({"platform": "threads", "id": c["id"], "post_id": p["id"], "post_url": p.get("permalink", ""),
+                        "post_caption": (p.get("text") or "")[:80], "author": c.get("username", ""),
+                        "text": (c.get("text") or "")[:1500], "likes": 0, "published_at": c.get("timestamp", "")})
+    return out, seen
+
+
+def cmd_comments():
+    done_ids = _done_comment_ids()
+    pending, notes, bad = [], {}, False
+    for name, env, fn in (("instagram", "IG_TOKEN", ig_comments), ("threads", "THREADS_TOKEN", th_comments)):
+        if not os.environ.get(env):
+            notes[name] = "鍵がまだない"
+            continue
+        try:
+            got, seen = fn(os.environ[env], done_ids)
+            pending += got
+            notes[name] = f"見たコメント {seen} 件・まだ返信していない {len(got)} 件"
+        except ApiError as e:
+            notes[name] = "読めなかった: " + str(e)[:200]
+            bad = True
+    os.makedirs(COMMENTS, exist_ok=True)
+    json.dump({"updated_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "notes": notes, "pending": pending},
+              open(META_INBOX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for k, v in notes.items():
+        print(f"コメント（{k}）: {v[:120]}")
+    return 1 if bad else 0
+
+
+def ig_reply(cid, text):
+    tok = need("IG_TOKEN")
+    r = http("POST", f"{ig_api(tok)['base']}/{cid}/replies", {"message": text, "access_token": tok})
+    return r.get("id")
+
+
+def th_reply(cid, text):
+    tok = need("THREADS_TOKEN")
+    c = http("POST", f"{TH_V}/me/threads", {"media_type": "TEXT", "text": text, "reply_to_id": cid, "access_token": tok})["id"]
+    th_wait(tok, c)
+    return http("POST", f"{TH_V}/me/threads_publish", {"creation_id": c, "access_token": tok})["id"]
+
+
+def cmd_reply():
+    os.makedirs(os.path.join(META_REPLIES, "done"), exist_ok=True)
+    bad, sent = False, 0
+    for path in sorted(glob.glob(os.path.join(META_REPLIES, "*.json"))):
+        name = os.path.basename(path)
+        done = os.path.join(META_REPLIES, "done", name)
+        if os.path.exists(done):
+            continue
+        results = []
+        for item in json.load(open(path, encoding="utf-8")).get("replies", []):
+            plat, cid = item.get("platform", ""), item.get("comment_id", "")
+            text = (item.get("text") or "").strip()
+            row = {"platform": plat, "comment_id": cid}
+            if plat not in ("instagram", "threads") or not cid or not text or len(text) > 500 or "http" in text.lower():
+                results.append(dict(row, status="skipped: 空・長すぎ・リンク入り・知らないSNSは出さない"))
+                continue
+            if sent >= MAX_REPLIES:
+                results.append(dict(row, status="skipped: 1回の上限"))
+                continue
+            try:
+                rid = ig_reply(cid, text) if plat == "instagram" else th_reply(cid, text)
+                results.append(dict(row, status="ok", reply_id=rid))
+                sent += 1
+            except (ApiError, SystemExit) as e:
+                results.append(dict(row, status="failed: " + str(e)[:300]))
+                bad = True
+        json.dump({"done_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "results": results},
+                  open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        ok = sum(r["status"] == "ok" for r in results)
+        print(f"{name}: 返信 {ok} 件を出しました（ほか {len(results) - ok} 件は出していません）")
+    return 1 if bad else 0
+
+
+def cmd_morning():
+    a = cmd_stats()
+    b = cmd_comments()
+    return a or b
+
+
 if __name__ == "__main__":
     mode = (sys.argv[1] if len(sys.argv) > 1 else "post").strip()
-    cmds = {"post": cmd_post, "check": cmd_check, "setup": cmd_setup, "refresh": cmd_refresh, "stats": cmd_stats}
+    cmds = {"post": cmd_post, "check": cmd_check, "setup": cmd_setup, "refresh": cmd_refresh, "stats": cmd_stats,
+            "comments": cmd_comments, "reply": cmd_reply, "morning": cmd_morning}
     if mode not in cmds:
         raise SystemExit(f"使えるのは {', '.join(cmds)} です")
     sys.exit(cmds[mode]())
