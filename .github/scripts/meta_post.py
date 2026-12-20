@@ -20,7 +20,8 @@ Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
   毎朝 comments/meta-inbox.json に {"pending": [{"platform", "id", "post_url", "author", "text", ...}]} を書く
   → 毎日の自動タスク（Claude）が返信を comments/meta-replies/YYYY-MM-DD.json に
     {"replies": [{"platform": "instagram"|"threads"|"facebook", "comment_id": "...", "text": "..."}]}
-  Facebook（2026-12-20〜）：投稿は Buffer。コメントは IG_TOKEN（システムユーザーの鍵）に割り当てたページの鍵で読んで返す で書いて push
+  Facebook ページ（2026-12-20〜）：リールの投稿もコメントも、IG_TOKEN（システムユーザーの鍵）に割り当てたページの鍵で直接。
+  meta-queue の形は {"platform": "facebook", "kind": "reel", "video": "videos/epNNN.mp4", "caption": "...", ...} で書いて push
   → reply が出して、結果を comments/meta-replies/done/ に残す。空・500字超・リンク入りは出さない。
 
 鍵（IG_TOKEN・THREADS_TOKEN・THREADS_APP_SECRET・META_PAT）は GitHub の Secrets にだけある。ここやログには出さない。
@@ -289,6 +290,43 @@ def th_post(q):
     return {"id": pub["id"], "url": permalink(f"{TH_V}/{pub['id']}", tok)}
 
 
+def fb_post(q):
+    """Facebook ページにリールを出す（Reels の公式API：start → 動画のURLを渡す → finish で公開）"""
+    page = fb_page(need("IG_TOKEN"))
+    pid, ptok = page["id"], page["access_token"]
+    if q["kind"] != "reel":
+        raise ApiError(f"知らない種類: {q['kind']}")
+    start = http("POST", f"{FB_V}/{pid}/video_reels", {"upload_phase": "start", "access_token": ptok})
+    vid = start["video_id"]
+    up = start.get("upload_url") or f"https://rupload.facebook.com/video-upload/v24.0/{vid}"
+    req = urllib.request.Request(up, data=b"", method="POST",
+                                 headers={"Authorization": f"OAuth {ptok}", "file_url": public_url(q["video"])})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raise ApiError(f"Facebook に動画を渡せませんでした {e.code}: {e.read().decode(errors='replace').replace(ptok, '***')[:400]}")
+    for _ in range(60):   # 動画を取りに来て、受け取り終わるまで待つ（最大10分）
+        st = http("GET", f"{FB_V}/{vid}", {"fields": "status", "access_token": ptok}).get("status", {})
+        ph = (st.get("uploading_phase") or {}).get("status")
+        if ph == "complete":
+            break
+        if ph == "error" or st.get("video_status") == "error":
+            raise ApiError(f"Facebook が動画を受け付けませんでした: {st}")
+        time.sleep(10)
+    else:
+        raise ApiError("Facebook の動画の受け取りが10分たっても終わりません")
+    http("POST", f"{FB_V}/{pid}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                              "description": q["caption"][:2200], "access_token": ptok})
+    url = ""
+    try:   # ここから先は出したあとなので、失敗しても出し直さない（2回出さないため）
+        link = http("GET", f"{FB_V}/{vid}", {"fields": "permalink_url", "access_token": ptok}).get("permalink_url", "")
+        url = ("https://www.facebook.com" + link) if link.startswith("/") else link
+    except ApiError:
+        pass
+    return {"id": vid, "url": url}
+
+
 # ---------- コマンド ----------
 def cmd_post():
     os.makedirs(os.path.join(QUEUE, "done"), exist_ok=True)
@@ -315,8 +353,8 @@ def cmd_post():
                 rec["skipped"] = "同じ回の YouTube が非公開・削除になっていたので出さなかった（かいとさんが止めた）"
             else:
                 try:
-                    rec.update(ig_post(q) if q["platform"] == "instagram" else th_post(q))
-                except (ApiError, SystemExit) as e:
+                    rec.update({"instagram": ig_post, "threads": th_post, "facebook": fb_post}[q["platform"]](q))
+                except (ApiError, SystemExit, NotReady) as e:
                     print(f"{name}: 出せませんでした（次の回でもう一度ためします）: {e}")
                     bad = True
                     continue
@@ -427,13 +465,17 @@ def cmd_stats():
                 metrics = "views,reach,likes,comments,saved,shares" if r["kind"] == "reel" else "reach,likes,comments,saved,shares"
                 base = ig_api(need("IG_TOKEN"))["base"]
                 data = http("GET", f"{base}/{r['id']}/insights", {"metric": metrics, "access_token": need("IG_TOKEN")})
+            elif r["platform"] == "facebook":
+                ptok = fb_page(need("IG_TOKEN"))["access_token"]
+                data = http("GET", f"{FB_V}/{r['id']}/video_insights",
+                            {"metric": "blue_reels_play_count,post_impressions_unique", "access_token": ptok})
             else:
                 data = http("GET", f"{TH_V}/{r['id']}/insights",
                             {"metric": "views,likes,replies,reposts,quotes,shares", "access_token": need("THREADS_TOKEN")})
             for m in data.get("data", []):
                 vals = m.get("values") or [{}]
                 row[m["name"]] = m.get("total_value", {}).get("value", vals[0].get("value"))
-        except (ApiError, SystemExit) as e:
+        except (ApiError, SystemExit, NotReady) as e:
             row["error"] = str(e)[:200]
         out["posts"].append(row)
     json.dump(out, open(STATS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
