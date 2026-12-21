@@ -42,6 +42,7 @@ import datetime as dt
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -139,6 +140,11 @@ def stopped_on_youtube(q, ytok):
     if not name or not ytok:
         return False
     rec_path = os.path.join(ROOT, "youtube-queue", "done", name)
+    # 作り直し版（…-v2.json など）があれば、いちばん新しく上げた版を見る（古い版は消してあるため。2026-12-21）
+    stem = os.path.join(ROOT, "youtube-queue", "done", name[:-5])
+    cands = [p for p in glob.glob(stem + "*.json") if p == rec_path or re.fullmatch(r"-v\d+\.json", p[len(stem):])]
+    if cands:
+        rec_path = max(cands, key=lambda p: json.load(open(p, encoding="utf-8")).get("uploaded_at", ""))
     if not os.path.exists(rec_path):
         return False
     vid = json.load(open(rec_path, encoding="utf-8")).get("id")
