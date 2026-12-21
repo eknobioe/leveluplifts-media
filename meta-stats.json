@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T23:18:42Z",
+  "updated_at": "2026-12-21T23:14:37Z",
   "posts": [
     {
       "name": "2026-12-20-012-water-ig-carousel.json",
@@ -7,7 +7,70 @@
       "kind": "carousel",
       "url": "https://www.instagram.com/p/DhK4F1pDcz7/",
       "publish_at": "2026-12-20T12:00:00Z",
-      "error": "この鍵から Instagram のアカウントが見つかりません。graph.instagram.com では使えない鍵: 400: {\"error\":{\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AHifBDNML"
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-21-013-sleep-protein-ig-carousel.json",
+      "platform": "instagram",
+      "kind": "carousel",
+      "url": "https://www.instagram.com/p/DhNdHFCjWWD/",
+      "publish_at": "2026-12-21T12:00:00Z",
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-21-014-phone-sleep-fb-reel-retry.json",
+      "platform": "facebook",
+      "kind": "reel",
+      "url": "https://www.facebook.com/reel/1845544506387221/",
+      "publish_at": "2026-12-21T09:00:00Z",
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AGNzFhrB3MUm2bLSdQpzVIx\"}}"
+    },
+    {
+      "name": "2026-12-21-014-phone-sleep-ig-reel-retry.json",
+      "platform": "instagram",
+      "kind": "reel",
+      "url": "https://www.instagram.com/reel/DhNMkzhBHrQ/",
+      "publish_at": "2026-12-21T09:00:00Z",
+      "views": 125,
+      "reach": 103,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-21-014-phone-sleep-th-text1.json",
+      "platform": "threads",
+      "kind": "text",
+      "url": "https://www.threads.com/@levelupliftsrpg/post/DhNwh8rGxkf",
+      "publish_at": "2026-12-21T15:00:00Z",
+      "views": 0,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-21-014-phone-sleep-th-video-retry.json",
+      "platform": "threads",
+      "kind": "video",
+      "url": "https://www.threads.com/@levelupliftsrpg/post/DhNMqNYAIVH",
+      "publish_at": "2026-12-21T09:00:00Z",
+      "views": 0,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
     }
   ]
 }
