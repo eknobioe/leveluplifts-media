@@ -3,7 +3,9 @@ Buffer の無料枠（3つ）を空けて Pinterest を入れるため（2026-12
 Facebook ページは要らない（Threads は Threads の API）。
 Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
   - 前の「Instagram ログイン方式」の鍵（60日。graph.instagram.com で使う。毎週のばす）
-  - 新しい「Unified login」のシステムユーザーの鍵（期限なし。graph.facebook.com で使う。のばさない）。
+  - 新しい「Unified login」のシステムユーザーの鍵（graph.facebook.com で使う）。
+    2026-12-21 の作り直しでは「期限なし」が選べず、60日の鍵になった。毎週 refresh でのばす
+    （のばすには、そのアプリの「app secret」が要る。GitHub の Secrets の IG_APP_SECRET に入れる）。
     2026年10〜11月ごろから、新しいアプリではこちらしか選べない。Instagram はビジネスポートフォリオ
     LevelUp Lifts に入れてあり、そこから @levelupliftsrpg のIDを自動で探す
 
@@ -24,7 +26,7 @@ Instagram の鍵は2種類どちらでも動く（2026-12-20〜）：
   meta-queue の形は {"platform": "facebook", "kind": "reel", "video": "videos/epNNN.mp4", "caption": "...", ...} で書いて push
   → reply が出して、結果を comments/meta-replies/done/ に残す。空・500字超・リンク入りは出さない。
 
-鍵（IG_TOKEN・THREADS_TOKEN・THREADS_APP_SECRET・META_PAT）は GitHub の Secrets にだけある。ここやログには出さない。
+鍵（IG_TOKEN・IG_APP_SECRET・THREADS_TOKEN・THREADS_APP_SECRET・META_PAT）は GitHub の Secrets にだけある。ここやログには出さない。
 META_PAT は「このリポジトリの Secrets を書きかえてよい」だけの GitHub の鍵で、のばした鍵を保存するのに使う。
 
 meta-queue/<名前>.json の中身（Claude の tools/meta_queue.py が書く）:
@@ -86,7 +88,7 @@ def http(method, url, params=None, timeout=120):
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")
-        for k in ("IG_TOKEN", "THREADS_TOKEN", "THREADS_APP_SECRET"):   # 念のため、鍵がエラー文に入っていたら消す
+        for k in ("IG_TOKEN", "THREADS_TOKEN", "THREADS_APP_SECRET", "IG_APP_SECRET"):   # 念のため、鍵がエラー文に入っていたら消す
             if os.environ.get(k):
                 body = body.replace(os.environ[k], "***")
         raise ApiError(f"{e.code}: {body[:600]}")
@@ -378,6 +380,9 @@ def cmd_check():
             me = ig_api(tok, log)
             print("Instagram:", "@" + str(me["username"]), "/", me["type"], "/ 窓口", me["base"].split("/")[2])
             if me["kind"] == "facebook":
+                left = fb_days_left(tok)
+                print("Instagram の鍵の期限:", "なし" if left is None else ("わからない" if left < 0 else f"あと{left}日"),
+                      "/ のばす用の IG_APP_SECRET:", "あり" if os.environ.get("IG_APP_SECRET") else "まだ入っていません")
                 try:
                     perms = http("GET", FB_V + "/me/permissions", {"access_token": tok}).get("data", [])
                     print("Instagram の権限:", ", ".join(p["permission"] for p in perms if p.get("status") == "granted"))
@@ -428,6 +433,41 @@ def cmd_setup():
     return cmd_check()
 
 
+def fb_days_left(tok):
+    """Unified login の鍵の残り日数。期限なしなら None。わからなければ -1"""
+    try:
+        d = http("GET", FB_V + "/debug_token", {"input_token": tok, "access_token": tok}).get("data", {})
+    except ApiError:
+        return -1
+    exp = int(d.get("expires_at") or 0)
+    if exp == 0:
+        return None
+    return (exp - int(now().timestamp())) // 86400
+
+
+def fb_refresh(tok):
+    """60日のシステムユーザーの鍵を、新しい60日の鍵に替える。Meta の説明は2とおりの書き方があるので、順にためす"""
+    sec = os.environ.get("IG_APP_SECRET")
+    if not sec:
+        raise ApiError("IG_APP_SECRET（アプリの app secret）が GitHub の Secrets にないので、のばせません")
+    app = http("GET", FB_V + "/app", {"access_token": tok})["id"]
+    url = FB_V + "/oauth/access_token"
+    tries = (("POST", {"grant_type": "fb_exchange_token", "client_id": app, "client_secret": sec,
+                       "fb_exchange_token": tok, "set_token_expires_in_60_days": "true"}),
+             ("GET", {"client_id": app, "client_secret": sec, "access_token": tok,
+                      "set_token_expires_in_60_days": "true"}))
+    errs = []
+    for method, params in tries:
+        try:
+            r = http(method, url, params)
+            if r.get("access_token"):
+                return r
+            errs.append(f"{method}: 鍵が返ってこない")
+        except ApiError as e:
+            errs.append(f"{method}: {str(e)[:200]}")
+    raise ApiError(" ／ ".join(errs))
+
+
 def cmd_refresh():
     bad = False
     jobs = (("IG_TOKEN", IG + "/refresh_access_token", "ig_refresh_token"),
@@ -438,11 +478,23 @@ def cmd_refresh():
             continue
         if name == "IG_TOKEN":
             try:
-                if ig_api(tok)["kind"] == "facebook":
+                kind = ig_api(tok)["kind"]
+            except ApiError:
+                kind = None
+            if kind == "facebook":
+                left = fb_days_left(tok)
+                if left is None:
                     print("IG_TOKEN: Unified login の期限のない鍵なので、のばさなくてよい")
                     continue
-            except ApiError:
-                pass
+                try:
+                    r = fb_refresh(tok)
+                except ApiError as e:
+                    print(f"IG_TOKEN（あと{left}日）の期限をのばせませんでした:", e)
+                    bad = True
+                    continue
+                save_secret("IG_TOKEN", r["access_token"])
+                print(f"IG_TOKEN: 新しい60日の鍵に替えました（前の鍵はあと{left}日）")
+                continue
         try:
             r = http("GET", url, {"grant_type": grant, "access_token": tok})
         except ApiError as e:

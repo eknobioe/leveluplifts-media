@@ -11,7 +11,7 @@ on:
   schedule:
     - cron: "4,19,34,49 * * * *"     # 15分ごと：時刻が来たものを出す
     - cron: "41 22 * * *"            # 毎朝 7:41（日本時間）：数字を読む＋まだ返信していないコメントを集める
-    - cron: "23 3 * * 1"             # 毎週月曜：Threads の鍵（60日）をのばす（Instagram の鍵は期限なしなので飛ばす）
+    - cron: "23 3 * * 1"             # 毎週月曜：Threads と Instagram の鍵（どちらも60日）をのばす（2026-12-21 Instagram も60日の鍵になった）
   push:
     branches: [main]
     paths:
@@ -41,6 +41,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && 'reply') || (github.event.schedule == '41 22 * * *' && 'morning') || (github.event.schedule == '23 3 * * 1' && 'refresh') || 'post' }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
           GH_TOKEN: ${{ secrets.META_PAT }}
