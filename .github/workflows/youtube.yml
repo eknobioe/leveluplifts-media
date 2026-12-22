@@ -4,7 +4,7 @@ name: YouTube
 on:
   push:
     branches: [main]
-    paths: ["youtube-queue/*.json", "youtube-queue/hold/*.json", "comments/replies/*.json"]   # Claude が予約・返信を足したら、出す
+    paths: ["youtube-queue/*.json", "youtube-queue/hold/*.json", "youtube-queue/thumbs/*.json", "comments/replies/*.json"]   # Claude が予約・返信を足したら、出す
   workflow_dispatch:
     inputs:
       mode:
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in youtube-queue/done youtube-queue/hold/done youtube-stats.json comments/inbox.json comments/replies/done viral; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in youtube-queue/done youtube-queue/hold/done youtube-queue/thumbs/done youtube-stats.json comments/inbox.json comments/replies/done viral; do if [ -e "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
             git commit -m "YouTubeの記録を更新（上げた動画・数字・コメント・バズの候補）"
             git pull --rebase origin main && git push origin HEAD:main

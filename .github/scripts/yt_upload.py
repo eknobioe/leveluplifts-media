@@ -198,6 +198,27 @@ def scopes(tok):
         return []
 
 
+def cmd_thumbs(tok):
+    """youtube-queue/thumbs/<名前>.json（{"id": "動画のID", "image": "videos/〇〇.jpg", "why": "理由"}）で、
+    もう上げた動画のサムネイルだけを差し替える（動画・題・公開の設定は変えない）。前の画像は backup に書いておく。2回はやらない。"""
+    box = os.path.join(QUEUE, "thumbs")
+    bad = 0
+    for path in sorted(glob.glob(os.path.join(box, "*.json"))):
+        done = os.path.join(box, "done", os.path.basename(path))
+        if os.path.exists(done):
+            continue
+        q = json.load(open(path, encoding="utf-8"))
+        res = set_thumbnail(tok, q["id"], os.path.join(ROOT, q["image"]))
+        print(f"{os.path.basename(path)}: サムネイルの差し替え {res}")
+        if res != "ok":     # done に書かないので、次の回にもう一度ためす
+            bad = 1
+            continue
+        os.makedirs(os.path.dirname(done), exist_ok=True)
+        json.dump({**q, "result": res, "done_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
+                  open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return bad
+
+
 def cmd_check(tok):
     ch = get(tok, "channels", part="snippet,statistics", mine="true")["items"][0]
     print("つながったチャンネル:", ch["snippet"]["title"], "/ 登録者", ch["statistics"].get("subscriberCount"),
@@ -464,6 +485,7 @@ def main(argv):
     rc = cmds[mode](tok)
     if mode == "upload":            # 止める予約があれば止める（上げるより後でも、公開の時刻より前なら効く）
         rc = cmd_hold(tok) or rc
+        rc = cmd_thumbs(tok) or rc   # もう上げた動画のサムネイルの差し替え
     if mode == "upload":            # 予約のあと、返信の待ちがあれば出す（どちらも2回は出さない）
         try:                        # 返信がうまくいかなくても、動画の予約の結果は変えない
             cmd_reply(tok)
