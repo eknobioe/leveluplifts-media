@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T23:14:37Z",
+  "updated_at": "2026-12-22T23:14:02Z",
   "posts": [
     {
       "name": "2026-12-20-012-water-ig-carousel.json",
@@ -31,7 +31,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/1845544506387221/",
       "publish_at": "2026-12-21T09:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AGNzFhrB3MUm2bLSdQpzVIx\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ANs9gi37NYpL6pB9XXKazd2\"}}"
     },
     {
       "name": "2026-12-21-014-phone-sleep-ig-reel-retry.json",
@@ -66,6 +66,65 @@
       "url": "https://www.threads.com/@levelupliftsrpg/post/DhNMqNYAIVH",
       "publish_at": "2026-12-21T09:00:00Z",
       "views": 0,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-22-014-phone-sleep-ig-carousel.json",
+      "platform": "instagram",
+      "kind": "carousel",
+      "url": "https://www.instagram.com/p/DhQDB_pFXKw/",
+      "publish_at": "2026-12-22T12:00:00Z",
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-22-015-weekend-sleep-fb-reel.json",
+      "platform": "facebook",
+      "kind": "reel",
+      "url": "https://www.facebook.com/reel/1544561974237500/",
+      "publish_at": "2026-12-22T00:00:00Z",
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A8WkUj-Hqm0619RVedx-qxH\"}}"
+    },
+    {
+      "name": "2026-12-22-015-weekend-sleep-ig-reel.json",
+      "platform": "instagram",
+      "kind": "reel",
+      "url": "https://www.instagram.com/reel/DhOvvtShOOr/",
+      "publish_at": "2026-12-22T00:00:00Z",
+      "views": 150,
+      "reach": 119,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-22-015-weekend-sleep-th-text1.json",
+      "platform": "threads",
+      "kind": "text",
+      "url": "https://www.threads.com/@levelupliftsrpg/post/DhQWq1blnP4",
+      "publish_at": "2026-12-22T15:00:00Z",
+      "views": 0,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-22-015-weekend-sleep-th-video.json",
+      "platform": "threads",
+      "kind": "video",
+      "url": "https://www.threads.com/@levelupliftsrpg/post/DhOvz-YBRY3",
+      "publish_at": "2026-12-22T00:00:00Z",
+      "views": 1,
       "likes": 0,
       "replies": 0,
       "reposts": 0,
