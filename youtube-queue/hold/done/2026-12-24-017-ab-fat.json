@@ -1,0 +1,24 @@
+{
+  "id": "X63FSJhMlGw",
+  "why": "2026-12-22 かいとさん「まだ公開されてないやつを作り直して投稿し直して」。立体の会話で作り直した tKh-qiPC2CI に替えるので、古い版は非公開にする（消さない）",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-24T00:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-22T11:09:12Z"
+}
