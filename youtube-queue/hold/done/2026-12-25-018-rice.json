@@ -1,0 +1,24 @@
+{
+  "id": "GNAmm7Y0KKw",
+  "why": "2026-12-23 かいとさん「自分の名前入れないで」。名前を消して作り直した版（018-rice-v2）に替えるので、古い版は非公開にする（消さない）",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-24T12:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-23T01:03:44Z"
+}
