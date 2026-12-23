@@ -198,6 +198,39 @@ def scopes(tok):
         return []
 
 
+def cmd_times(tok):
+    """youtube-queue/times/<名前>.json（{"id": "動画のID", "publish_at": "…Z", "why": "理由"}）で、
+    まだ公開していない予約ずみの動画の、公開時刻だけを変える（動画・題はそのまま）。公開ずみ・予約を外した動画にはさわらない。2回はやらない。"""
+    box = os.path.join(QUEUE, "times")
+    bad = 0
+    for path in sorted(glob.glob(os.path.join(box, "*.json"))):
+        name = os.path.basename(path)
+        done = os.path.join(box, "done", name)
+        if os.path.exists(done):
+            continue
+        q = json.load(open(path, encoding="utf-8"))
+        try:
+            st = get(tok, "videos", part="status", id=q["id"])["items"][0]["status"]
+            now = dt.datetime.now(dt.timezone.utc)
+            if st.get("privacyStatus") != "private" or not st.get("publishAt") or parse(q["publish_at"]) < now + dt.timedelta(minutes=30):
+                print(f"{name}: 時刻を変えません（公開ずみ・予約なし・新しい時刻が近すぎる、のどれか）")
+                bad = 1
+                continue
+            body = {"id": q["id"], "status": {"privacyStatus": "private", "publishAt": q["publish_at"],
+                    "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+                    "containsSyntheticMedia": st.get("containsSyntheticMedia", True),
+                    "embeddable": st.get("embeddable", True), "license": st.get("license", "youtube")}}
+            v = http("PUT", f"{API}/videos?part=status", data=json.dumps(body).encode(),
+                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+            os.makedirs(os.path.dirname(done), exist_ok=True)
+            json.dump({**q, "before": st.get("publishAt"), "after": v.get("status", {})}, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print(f"{name}: 公開の時刻を変えました {st.get('publishAt')} → {v.get('status', {}).get('publishAt')}")
+        except (SystemExit, Exception) as e:
+            print(f"{name}: 時刻を変えられませんでした: {str(e)[:300]}")
+            bad = 1
+    return bad
+
+
 def cmd_thumbs(tok):
     """youtube-queue/thumbs/<名前>.json（{"id": "動画のID", "image": "videos/〇〇.jpg", "why": "理由"}）で、
     もう上げた動画のサムネイルだけを差し替える（動画・題・公開の設定は変えない）。前の画像は backup に書いておく。2回はやらない。"""
@@ -485,6 +518,7 @@ def main(argv):
     rc = cmds[mode](tok)
     if mode == "upload":            # 止める予約があれば止める（上げるより後でも、公開の時刻より前なら効く）
         rc = cmd_hold(tok) or rc
+        rc = cmd_times(tok) or rc    # 予約ずみの動画の公開時刻の変更
         rc = cmd_thumbs(tok) or rc   # もう上げた動画のサムネイルの差し替え
     if mode == "upload":            # 予約のあと、返信の待ちがあれば出す（どちらも2回は出さない）
         try:                        # 返信がうまくいかなくても、動画の予約の結果は変えない
