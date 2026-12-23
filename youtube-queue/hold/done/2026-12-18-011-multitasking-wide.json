@@ -1,0 +1,23 @@
+{
+  "id": "JNmxL7CL1e4",
+  "why": "2026-12-23 かいとさん「自分の名前入れないで」「全部治しておいて」（YouTube だけ）。画面に名前の札があり、今の形で作り直さないので非公開にする（消さない）",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-23T01:17:06Z"
+}
