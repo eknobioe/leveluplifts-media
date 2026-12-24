@@ -1,0 +1,24 @@
+{
+  "id": "nKCDlGmNspA",
+  "why": "2026-12-24 作ったミームの声をやめ、文字と効果音だけにした版（YGTGKiH4jUo）に替えるので、古い版は非公開にする（消さない）",
+  "before": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-25T00:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+  },
+  "after": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "held_at": "2026-12-24T02:27:01Z"
+}
