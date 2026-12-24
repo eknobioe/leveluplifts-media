@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T23:18:00Z",
+  "updated_at": "2026-12-24T23:20:29Z",
   "posts": [
     {
       "name": "2026-12-20-012-water-ig-carousel.json",
@@ -31,7 +31,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/1845544506387221/",
       "publish_at": "2026-12-21T09:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AxAdG-HUz6gKXKOOxgH_YxL\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ATTsJDMiOYA8IbRK13cOZDg\"}}"
     },
     {
       "name": "2026-12-21-014-phone-sleep-ig-reel-retry.json",
@@ -90,7 +90,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/1544561974237500/",
       "publish_at": "2026-12-22T00:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A1hFA0BZtFCkuCNooOlO2NR\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Apnpuz6hQohz2hlPmES48yS\"}}"
     },
     {
       "name": "2026-12-22-015-weekend-sleep-ig-reel.json",
@@ -149,7 +149,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/3706200769537902/",
       "publish_at": "2026-12-23T00:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"A9xHW5AbPvwzVmo_zWXp07K\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AazxxfMSkRLbU-NkSLWdYLz\"}}"
     },
     {
       "name": "2026-12-23-016-late-eating-ig-reel.json",
