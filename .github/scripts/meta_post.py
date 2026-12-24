@@ -246,6 +246,13 @@ def ig_post(q):
     tok = need("IG_TOKEN")
     api = ig_api(tok)
     base, uid = api["base"], api["uid"]   # 鍵に合う窓口（graph.instagram.com か graph.facebook.com）
+    # 同じものを二度出さない（2026-12-24。上限のエラーが出ても実は出ていて、16 のめくる画像が何度も出たため）
+    try:
+        same = ig_same_caption(base, uid, tok, q["caption"])
+    except ApiError as e:
+        raise NotReady(f"前に出したものを確かめられなかったので、今回は出さない: {e}")
+    if same:
+        return same
     if q["kind"] == "reel":
         cid = http("POST", f"{base}/{uid}/media", {
             "media_type": "REELS", "video_url": public_url(q["video"]), "caption": q["caption"][:2200],
@@ -264,8 +271,29 @@ def ig_post(q):
         ig_wait(tok, cid)
     else:
         raise ApiError(f"知らない種類: {q['kind']}")
-    pub = http("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
+    try:
+        pub = http("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
+    except ApiError as e:
+        # 失敗と返っても出ていることがある。もう一度ためすと二重になるので、ここでやめる
+        time.sleep(30)
+        try:
+            same = ig_same_caption(base, uid, tok, q["caption"])
+        except ApiError:
+            same = None
+        if same:
+            return same
+        return {"unsure": f"出す手順でエラー。出たか分からないので、二重を防ぐためもう一度は出さない: {str(e)[:300]}"}
     return {"id": pub["id"], "url": permalink(f"{base}/{pub['id']}", tok)}
+
+
+def ig_same_caption(base, uid, tok, caption):
+    """最近の投稿に、文の書き出しが同じものがあれば {"id","url","already":...} を返す"""
+    key = " ".join(caption.split())[:120]
+    got = http("GET", f"{base}/{uid}/media", {"fields": "id,caption,permalink,timestamp", "limit": "25", "access_token": tok})
+    for m in got.get("data", []):
+        if " ".join((m.get("caption") or "").split())[:120] == key:
+            return {"id": m["id"], "url": m.get("permalink"), "already": "同じ投稿がもう出ていたので、出さなかった"}
+    return None
 
 
 # ---------- Threads ----------
@@ -368,7 +396,7 @@ def cmd_post():
                     bad = True
                     continue
         json.dump(rec, open(done, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-        print(f"{name}: {rec.get('skipped') or '出しました ' + str(rec.get('url'))}")
+        print(f"{name}: {rec.get('skipped') or rec.get('unsure') or rec.get('already') or '出しました ' + str(rec.get('url'))}")
     return 1 if bad else 0
 
 
