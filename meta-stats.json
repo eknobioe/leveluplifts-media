@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T23:20:29Z",
+  "updated_at": "2026-12-25T23:13:48Z",
   "posts": [
     {
       "name": "2026-12-20-012-water-ig-carousel.json",
@@ -31,7 +31,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/1845544506387221/",
       "publish_at": "2026-12-21T09:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ATTsJDMiOYA8IbRK13cOZDg\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Ad0t-HyjU5RsFQ8xayCaFe0\"}}"
     },
     {
       "name": "2026-12-21-014-phone-sleep-ig-reel-retry.json",
@@ -90,7 +90,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/1544561974237500/",
       "publish_at": "2026-12-22T00:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Apnpuz6hQohz2hlPmES48yS\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AG_J_CIRumuoLokeghcmPXs\"}}"
     },
     {
       "name": "2026-12-22-015-weekend-sleep-ig-reel.json",
@@ -149,7 +149,7 @@
       "kind": "reel",
       "url": "https://www.facebook.com/reel/3706200769537902/",
       "publish_at": "2026-12-23T00:00:00Z",
-      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AazxxfMSkRLbU-NkSLWdYLz\"}}"
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ASc20UH0kzTHDZi8djSPutW\"}}"
     },
     {
       "name": "2026-12-23-016-late-eating-ig-reel.json",
@@ -162,6 +162,52 @@
       "likes": 0,
       "comments": 0,
       "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-25-017-ab-fat-ig-carousel.json",
+      "platform": "instagram",
+      "kind": "carousel",
+      "url": "https://www.instagram.com/p/DhYR-okpeXd/",
+      "publish_at": "2026-12-25T17:00:00Z",
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
+    },
+    {
+      "name": "2026-12-25-018-rice-fb-reel.json",
+      "platform": "facebook",
+      "kind": "reel",
+      "url": "https://www.facebook.com/reel/2342484236589865/",
+      "publish_at": "2026-12-25T00:00:00Z",
+      "error": "400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"ARZKAvTzxFyP1ffZEbFhUsA\"}}"
+    },
+    {
+      "name": "2026-12-25-018-rice-ig-reel.json",
+      "platform": "instagram",
+      "kind": "reel",
+      "url": "https://www.instagram.com/reel/DhWempSoEMq/",
+      "publish_at": "2026-12-25T00:00:00Z",
+      "views": 131,
+      "reach": 113,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 2
+    },
+    {
+      "name": "2026-12-25-018-rice-th-text1.json",
+      "platform": "threads",
+      "kind": "text",
+      "url": "https://www.threads.com/@levelupliftsrpg/post/DhYHUyblFnH",
+      "publish_at": "2026-12-25T15:00:00Z",
+      "views": 11,
+      "likes": 0,
+      "replies": 0,
+      "reposts": 0,
+      "quotes": 0,
       "shares": 0
     }
   ]
