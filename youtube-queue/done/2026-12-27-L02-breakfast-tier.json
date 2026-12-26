@@ -1,0 +1,27 @@
+{
+  "id": "RL02oj_WcPY",
+  "url": "https://www.youtube.com/watch?v=RL02oj_WcPY",
+  "publish_at": "2026-12-27T15:00:00Z",
+  "uploaded_at": "2026-12-26T05:39:37Z",
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-27T15:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "languages": [
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "ja",
+    "ko",
+    "pt"
+  ],
+  "thumbnail": "ok"
+}
