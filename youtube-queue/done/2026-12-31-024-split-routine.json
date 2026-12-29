@@ -1,0 +1,26 @@
+{
+  "id": "zo1jbn3-NN4",
+  "url": "https://www.youtube.com/watch?v=zo1jbn3-NN4",
+  "publish_at": "2026-12-30T00:00:00Z",
+  "uploaded_at": "2026-12-29T00:52:44Z",
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-30T00:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "languages": [
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "ja",
+    "ko",
+    "pt"
+  ]
+}
