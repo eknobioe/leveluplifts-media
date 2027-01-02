@@ -580,10 +580,14 @@ def buzz_stats():
     out = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"posts": {}}
     day = now().strftime("%Y-%m-%d")
     files = sorted(glob.glob(os.path.join(QUEUE, "done", "*-buzz-*.json")))
-    if not files:
-        return
     tok = need("IG_TOKEN")
-    base = ig_api(tok)["base"]
+    api = ig_api(tok)
+    base = api["base"]
+    try:   # フォロワーがふえたかも見る（始める前の人数も残す）
+        me = http("GET", f"{base}/{api['uid']}", {"fields": "followers_count", "access_token": tok})
+        out.setdefault("followers", {})[day] = me.get("followers_count")
+    except ApiError as e:
+        print(f"フォロワー数を読めませんでした: {str(e)[:120]}")
     for f in files:
         r = json.load(open(f, encoding="utf-8"))
         if not r.get("id") or (now() - parse(r["publish_at"])).days > 35:
