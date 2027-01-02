@@ -542,7 +542,7 @@ def cmd_stats():
     recs = []
     for path in sorted(glob.glob(os.path.join(QUEUE, "done", "*.json"))):
         r = json.load(open(path, encoding="utf-8"))
-        if r.get("id"):
+        if r.get("id") and "-buzz-" not in path:     # AIバズ実験の分は buzz-stats.json へ（LevelUp の成績に混ぜない）
             recs.append((os.path.basename(path), r))
     for name, r in recs[-60:]:                       # 新しい60件
         row = {"name": name, "platform": r["platform"], "kind": r["kind"], "url": r.get("url"),
@@ -567,7 +567,40 @@ def cmd_stats():
         out["posts"].append(row)
     json.dump(out, open(STATS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"{len(out['posts'])}件の数字を meta-stats.json に書きました")
+    try:
+        buzz_stats()
+    except Exception as e:                           # 実験の記録が失敗しても、ふだんの記録は止めない
+        print("AIバズ実験の記録に失敗:", str(e)[:200])
     return 0
+
+
+def buzz_stats():
+    """AIバズ実験（名前に -buzz- が入った投稿）の数字を、日ごとに buzz-stats.json へ足す。30日後の判定に使うので全部残す"""
+    path = os.path.join(ROOT, "buzz-stats.json")
+    out = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"posts": {}}
+    day = now().strftime("%Y-%m-%d")
+    files = sorted(glob.glob(os.path.join(QUEUE, "done", "*-buzz-*.json")))
+    if not files:
+        return
+    tok = need("IG_TOKEN")
+    base = ig_api(tok)["base"]
+    for f in files:
+        r = json.load(open(f, encoding="utf-8"))
+        if not r.get("id") or (now() - parse(r["publish_at"])).days > 35:
+            continue
+        got = {}
+        # 平均視聴時間と飛ばされた率は、読めないことがあるので別々に読む
+        for metrics in ("views,reach,likes,comments,saved,shares", "ig_reels_avg_watch_time", "reels_skip_rate"):
+            try:
+                for m in http("GET", f"{base}/{r['id']}/insights", {"metric": metrics, "access_token": tok}).get("data", []):
+                    vals = m.get("values") or [{}]
+                    got[m["name"]] = m.get("total_value", {}).get("value", vals[0].get("value"))
+            except ApiError as e:
+                got.setdefault("errors", []).append(f"{metrics}: {str(e)[:120]}")
+        row = out["posts"].setdefault(os.path.basename(f), {"url": r.get("url"), "publish_at": r["publish_at"], "days": {}})
+        row["days"][day] = got
+    json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"AIバズ実験：{len(out['posts'])}件の数字を buzz-stats.json に書きました")
 
 
 # ---------- コメント（集める・返信する） ----------
