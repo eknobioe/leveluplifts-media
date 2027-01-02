@@ -1,0 +1,28 @@
+{
+  "id": "Loz34l02DVA",
+  "url": "https://www.youtube.com/watch?v=Loz34l02DVA",
+  "publish_at": "2027-01-03T15:00:00Z",
+  "uploaded_at": "2027-01-02T07:02:56Z",
+  "status": {
+    "uploadStatus": "uploaded",
+    "privacyStatus": "private",
+    "publishAt": "2027-01-03T15:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "languages": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "ja",
+    "ko",
+    "pt"
+  ],
+  "thumbnail": "ok"
+}
